@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { supabase } from "../supabase.js";
+import { supabase } from "../../supabase.js";
 
 const LANGUAGES = [
   ["fr", "Français"], ["en", "English"], ["es", "Español"],

@@ -3,138 +3,96 @@ import { useEffect, useState } from "react";
 import { supabase } from "../supabase";
 
 const LANGUAGES = [
-  
-const LANGUAGES = [
+
   ["fr", "Français"],
   ["en", "English"],
-  ["es", "Español"],
-  ["pt", "Português"],
-  ["de", "Deutsch"],
-  ["it", "Italiano"],
-  ["ru", "Русский"],
-  ["nl", "Nederlands"],
-  ["pl", "Polski"],
-  ["uk", "Українська"],
-  ["ar", "العربية"],
-  ["fa", "فارسی"],
-  ["he", "עברית"],
-  ["ur", "اردو"],
-  ["hi", "हिन्दी"],
-  ["bn", "বাংলা"],
-  ["zh", "中文"],
-  ["ja", "日本語"],
-  ["ko", "한국어"],
-  ["vi", "Tiếng Việt"],
-  ["th", "ไทย"],
-  ["id", "Bahasa Indonesia"],
-  ["ms", "Bahasa Melayu"],
-  ["sw", "Kiswahili"],
-  ["ha", "Hausa"],
-  ["yo", "Yorùbá"],
-  ["ig", "Asụsụ Igbo"],
-  ["fon", "Fɔngbè (Fon)"],
-  ["ee", "Eʋegbe (Ewe)"],
-  ["wo", "Wolof"],
-  ["bm", "Bamanankan"],
-  ["am", "አማርኛ"],
-  ["so", "Soomaali"],
-  ["zu", "isiZulu"],
-  ["af", "Afrikaans"],
-  ["ln", "Lingála"],
-  ["ht", "Kreyòl ayisyen"],
-  ["gn", "Avañe'ẽ (Guarani)"],
-  ["mi", "Te Reo Māori"],
-  ["sm", "Gagana Samoa"],
-  ["tpi", "Tok Pisin"],
-  ["qu", "Runasimi (Quechua)"]
-];
+]
+] ;
 
-];
+export  default  function  App ( )  {
+  const  [ utilisateur , setUser ] = useState ( null ) ;
+  const  [ profil , setProfile ] = useState ( null ) ;
+  const  [ posts , setPosts ] = useState ( [ ] ) ;
+  const  [ email , setEmail ] = useState ( "" ) ;
+  const  [ mot de passe , définirMotDePasse ] = utiliserÉtat ( "" ) ;
+  const  [ displayName , setDisplayName ] = useState ( "" ) ;
+  const  [ content , setContent ] = useState ( "" ) ;
+  const  [ langue , définirLangue ] = utiliserÉtat ( "fr" ) ;
+  const  [ mode , setMode ] = useState ( "login" ) ;
+  const  [ chargement , setLoading ] = useState ( true ) ;
+  const  [ occupé , setBusy ] = useState ( false ) ;
+  const  [ message , setMessage ] = useState ( "" ) ;
 
-export default function App() {
-  const [user, setUser] = useState(null);
-  const [profile, setProfile] = useState(null);
-  const [posts, setPosts] = useState([]);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [displayName, setDisplayName] = useState("");
-  const [content, setContent] = useState("");
-  const [language, setLanguage] = useState("fr");
-  const [mode, setMode] = useState("login");
-  const [loading, setLoading] = useState(true);
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
+   fonction  asynchrone chargerDonnées ( utilisateur actuel )  {
+    const  {  data : profileData , error : profileError  } =
+      attendre la supabase
+        .de ( " profils" )
+        .select ( "id, display_name, preferred_language " )
+        .eq ( "id " , currentUser.id )
+        . peut-êtreSingle ( ) ;
 
-  async function loadData(currentUser) {
-    const { data: profileData, error: profileError } =
-      await supabase
-        .from("profiles")
-        .select("id, display_name, preferred_language")
-        .eq("id", currentUser.id)
-        .maybeSingle();
-
-    if (profileError) {
-      setMessage(profileError.message);
-    } else if (profileData) {
-      setProfile(profileData);
-      setLanguage(profileData.preferred_language || "fr");
+    si  ( erreur de profil )  {
+      définirMessage ( profilErreur. message ) ;
+    }  sinon  si  ( données_profil )  {
+      définirProfil ( donnéesProfil ) ;
+      définirLangue ( données_profil. langue_préférée || "fr" ) ;
     }
 
-    const { data: postData, error: postError } =
-      await supabase
-        .from("posts")
-        .select("id, user_id, username, content, source_language, created_at")
-        .order("created_at", { ascending: false })
-        .limit(50);
+    const  {  data : postData , error : postError  } =
+      attendre la supabase
+        . de ( "posts" )
+        .select ( "id, user_id, username , content, source_language, created_at" )
+        .order ( " created_at" , { ascending : false } )  
+        .limite ( 50 ) ;​
 
-    if (postError) {
-      setMessage(postError.message);
-    } else {
-      setPosts(postData || []);
+    si  ( postErreur )  {
+      définirMessage ( postErreur. message ) ;
+    }  autre  {
+      définir les articles ( données d'article || [ ] ) ;
     }
   }
 
-  useEffect(() => {
-    let active = true;
+  utiliserEffect ( ( ) => {
+    laisser  actif = vrai ;
 
-    async function initialize() {
-      const { data } = await supabase.auth.getSession();
+     fonction  asynchrone initialiser ( )  {
+      const  {  data  } = await supabase. auth . getSession ( ) ;
 
-      if (active && data.session) {
-        setUser(data.session.user);
-        await loadData(data.session.user);
+      si  ( actif && données. session )  {
+        définirUtilisateur ( données. session . utilisateur ) ;
+        await  loadData ( data. session . user ) ;
       }
 
-      if (active) setLoading(false);
+      if  ( actif )  setLoading ( false ) ;
     }
 
-    initialize();
+    initialiser ( ) ;
 
-    const { data: listener } = supabase.auth.onAuthStateChange(
-      (event, session) => {
-        if (!active) return;
+    const  {  data : listener  } = supabase. auth . onAuthStateChange (
+      ( événement , session ) => {
+        si  ( !actif )  retourner ;
 
-        const currentUser = session?.user || null;
-        setUser(currentUser);
+        const  currentUser = session?. user || null ;
+        définirUtilisateur ( utilisateuractuel ) ;
 
-        if (!currentUser) {
-          setProfile(null);
-          setPosts([]);
-        } else if (event === "SIGNED_IN") {
-          setTimeout(() => {
-            if (active) loadData(currentUser);
-          }, 0);
+        si  ( !utilisateur actuel )  {
+          définirProfil ( null ) ;
+          définir les articles ( [ ] ) ;
+        }  sinon  si  ( événement === "CONNECTÉ" )  {
+          setTimeout ( ( ) => {
+            si  ( actif )  chargerDonnées ( utilisateur actuel ) ;
+          } , 0 ) ;
         }
       }
-    );
+    ) ;
 
-    return () => {
-      active = false;
-      listener.subscription.unsubscribe();
-    };
-  }, []);
+    retourner  ( ) => {
+      actif = faux ;
+      écouteur. abonnement . désabonnement ( ) ;
+    } ;
+  } , [ ] ) ;
 
-  async function handleAuth(event) {
+   fonction  asynchrone handleAuth ( événement )  {
     event.preventDefault();
     setBusy(true);
     setMessage("");

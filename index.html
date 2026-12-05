@@ -2,52 +2,58 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UNILANG 2100 - Sécurité Mondiale</title>
+<title>UNILANG - Un Monde, Une Langue</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#030014;color:#fff;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,#7c3aed55 0%,transparent 40%),radial-gradient(circle at 80% 10%,#06b6d455 0%,transparent 40%);pointer-events:none}
-header{position:sticky;top:0;z-index:20;background:rgba(3,0,20,.9);backdrop-filter:blur(20px);padding:13px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff22}
-.logo{font-weight:900;font-size:22px;background:linear-gradient(90deg,#a78bfa,#22d3ee,#f472b6,#facc15);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.live{background:#ff0033;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:900;animation:blink 1s infinite}@keyframes blink{50%{opacity:.4}}
-.wrap{max-width:620px;margin:auto;padding:12px;position:relative;z-index:1;padding-bottom:100px}
-.card{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid #ffffff22;border-radius:20px;padding:16px;margin-bottom:12px}
-input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff33;background:#0f0a2e;color:white;margin:6px 0;font-size:15px}
-.btn{background:linear-gradient(90deg,#7c3aed,#06b6d4,#ec4899);color:white;border:0;padding:14px;border-radius:14px;font-weight:900;width:100%;cursor:pointer;font-size:16px}
-.btn2{background:#1e293b;color:white;border:1px solid #ffffff33;padding:12px;border-radius:12px;width:100%;font-weight:800;cursor:pointer;margin-top:8px}
-.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:12px;border:1px solid #ffffff33;background:rgba(255,255,255,.08);color:white;border-radius:14px;font-weight:900;cursor:pointer}.tabs button.active{background:linear-gradient(90deg,#7c3aed,#06b6d4)}
-.post{background:rgba(255,255,255,.07);border:1px solid #ffffff22;border-radius:20px;padding:14px;margin-bottom:12px}
-.avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;background:linear-gradient(135deg,#7c3aed,#06b6d4)}
-.flex{display:flex;gap:10px;align-items:center}.small{font-size:12px;color:#a5b4fc}
-.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.actions button{border:1px solid #ffffff33;background:rgba(255,255,255,.1);color:white;padding:8px 13px;border-radius:20px;cursor:pointer}
-.member{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);padding:11px;border-radius:16px;margin-bottom:8px}
-.dot{width:10px;height:10px;background:#22ff88;border-radius:50%;box-shadow:0 0 10px #22ff88}
-.err{background:#ff003322;border:1px solid #ff0033;padding:10px;border-radius:12px;font-size:13px;margin:8px 0;display:none}
-.ok{background:#00ff8822;border:1px solid #22ff88;padding:10px;border-radius:12px;font-size:13px;margin:8px 0;display:none}
-.strength{height:8px;border-radius:10px;background:#333;margin:4px 0;overflow:hidden}.strength div{height:100%;width:0%;transition:.3s}
-.verified{color:#22ff88;font-weight:900;font-size:12px}.notver{color:#ffaa00;font-size:12px;font-weight:800}
-.auth-screen{position:fixed;inset:0;background:#030014;z-index:100;overflow:auto;padding:16px}
-.auth-box{max-width:480px;margin:20px auto;background:rgba(255,255,255,.08);border:1px solid #ffffff33;border-radius:24px;padding:20px;backdrop-filter:blur(20px)}
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',system-ui;background:#F8FAFF;color:#111;overflow-x:hidden}
+header{position:sticky;top:0;z-index:50;background:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #FFD700;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.logo-main{font-weight:900;font-size:22px;color:#0B4F9C;letter-spacing:1px;line-height:1}
+.logo-sub{font-size:9px;color:#C9A227;letter-spacing:2.5px;font-weight:800}
+.live{background:#0B4F9C;color:#fff;padding:6px 11px;border-radius:20px;font-size:11px;font-weight:900}
+.wrap{max-width:620px;margin:auto;padding:12px;padding-bottom:100px}
+.card{background:#fff;border:1px solid #E6EBF5;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 6px 24px rgba(11,79,156,.07)}
+input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px solid #D6DEEB;background:#F8FAFF;color:#111;margin:6px 0;font-size:15px;outline:none}
+input:focus{border-color:#0B4F9C;box-shadow:0 0 0 3px #0B4F9C22}
+.btn{background:linear-gradient(90deg,#0B4F9C,#FFD700);color:#fff;border:0;padding:15px;border-radius:16px;font-weight:900;width:100%;cursor:pointer;font-size:16px;text-transform:uppercase}
+.btn-gold{background:linear-gradient(90deg,#FFD700,#FFAA00);color:#111;border:0;padding:15px;border-radius:16px;font-weight:900;width:100%;cursor:pointer;font-size:16px}
+.btn2{background:#EEF2FF;color:#0B4F9C;border:1px solid #D6DEEB;padding:12px;border-radius:12px;width:100%;font-weight:800;cursor:pointer;margin-top:8px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:13px;border:1px solid #D6DEEB;background:#fff;color:#111;border-radius:16px;font-weight:900;cursor:pointer}.tabs button.active{background:#0B4F9C;color:#fff}
+.post{background:#fff;border:1px solid #E6EBF5;border-radius:20px;padding:14px;margin-bottom:12px}
+.avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;background:linear-gradient(135deg,#0B4F9C,#FFD700);color:#fff}
+.flex{display:flex;gap:10px;align-items:center}.small{font-size:12px;color:#64748B}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.actions button{border:1px solid #E6EBF5;background:#F8FAFF;color:#111;padding:8px 13px;border-radius:20px;cursor:pointer}
+.member{display:flex;gap:10px;align-items:center;background:#fff;padding:11px;border-radius:16px;margin-bottom:8px;border:1px solid #E6EBF5}
+.dot{width:10px;height:10px;background:#22C55E;border-radius:50%}
+.err{background:#FEE2E2;border:1px solid #EF4444;padding:10px;border-radius:12px;font-size:13px;margin:8px 0;display:none}
+.ok{background:#DCFCE7;border:1px solid #22C55E;padding:10px;border-radius:12px;font-size:13px;margin:8px 0;display:none}
+.strength{height:8px;border-radius:10px;background:#E2E8F0;margin:4px 0;overflow:hidden}.strength div{height:100%;width:0%;transition:.3s}
+.verified{color:#16A34A;font-weight:900;font-size:12px}.notver{color:#D97706;font-size:12px;font-weight:800}
+.auth-screen{position:fixed;inset:0;background:#F8FAFF;z-index:100;overflow:auto;padding:14px}
+.auth-box{max-width:500px;margin:10px auto;background:#fff;border:2px solid #FFD700;border-radius:28px;padding:20px;box-shadow:0 20px 60px rgba(11,79,156,.15)}
+.gold-bar{height:4px;background:linear-gradient(90deg,#0B4F9C,#FFD700,#0B4F9C);border-radius:10px}
+.stat{display:flex;gap:8px;text-align:center;margin:12px 0}.stat div{flex:1;background:#F8FAFF;padding:10px;border-radius:16px;border:1px solid #E6EBF5}
+.hero{background:linear-gradient(135deg,#0B4F9C,#1D4ED8);border-radius:24px;padding:20px;text-align:center;color:#fff}
+.hero h1{font-size:28px;margin:6px 0}
 </style>
 </head>
 <body>
-<header><div class="logo">UNILANG 2100 🌍</div><div class="live">● LIVE 2100</div><button onclick="logout()" style="background:#ff0033;color:white;border:0;padding:7px 12px;border-radius:20px;font-weight:900;cursor:pointer">Sortir</button></header>
+<header><div style="display:flex;align-items:center;gap:9px"><div style="font-size:28px;line-height:1">🌍💬</div><div><div class="logo-main">UNILANG</div><div class="logo-sub">ONE WORLD • ONE LANGUAGE</div></div></div><div class="live">● LIVE</div><button onclick="logout()" style="background:#EF4444;color:white;border:0;padding:7px 12px;border-radius:20px;font-weight:900;cursor:pointer">Sortir</button></header>
 
-<!-- ECRAN AUTH 2100 - BLOQUE TOUT TANT QUE PAS CONNECTÉ -->
 <div id="authScreen" class="auth-screen">
 <div class="auth-box">
-<h1 style="text-align:center;margin:0;background:linear-gradient(90deg,#a78bfa,#22d3ee,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent">UNILANG 2100 🌍</h1>
-<p style="text-align:center;color:#a5b4fc">Un humain = Un compte = Un passeport mondial.<br>Pas de faux. Pas de doublon.</p>
-
-<div style="display:flex;gap:8px"><button id="btnTabIns" onclick="authTab('ins')" style="flex:1;padding:12px;border-radius:12px;border:0;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:white;font-weight:900">S'INSCRIRE</button><button id="btnTabCo" onclick="authTab('co')" style="flex:1;padding:12px;border-radius:12px;border:1px solid #fff3;background:transparent;color:white;font-weight:900">SE CONNECTER</button></div>
-
-<!-- INSCRIPTION -->
+<div style="text-align:center;font-size:56px">🌍💬</div>
+<h1 style="text-align:center;margin:0;font-size:38px;color:#0B4F9C;letter-spacing:1px">UNILANG</h1>
+<p style="text-align:center;color:#C9A227;font-weight:800;letter-spacing:2px;font-size:11px;margin:4px 0">ONE WORLD • ONE LANGUAGE</p>
+<p style="text-align:center;color:#64748B;font-size:13px">Le monde entier se comprend.<br>Pas de barrière. Pas de traduction. <b style="color:#0B4F9C">Un humain = Un compte.</b></p>
+<div class="gold-bar"></div>
+<div class="stat"><div><b>🌍 195</b><div class="small">Pays</div></div><div><b>🗣️ 7000+</b><div class="small">Langues</div></div><div><b>🤖 IA</b><div class="small">UNILANG AI</div></div></div>
+<div style="display:flex;gap:8px"><button onclick="authTab('ins')" style="flex:1;padding:12px;border-radius:12px;border:0;background:#0B4F9C;color:white;font-weight:900">S'INSCRIRE</button><button onclick="authTab('co')" style="flex:1;padding:12px;border-radius:12px;border:1px solid #0B4F9C;background:#fff;color:#0B4F9C;font-weight:900">SE CONNECTER</button></div>
 <div id="formIns">
-<input id="regName" placeholder="Nom complet réel ex: Paterne Dossou">
+<input id="regName" placeholder="Nom complet réel ex: Paterne GANDJI">
 <input id="regEmail" type="email" placeholder="Email réel ex: paterne@gmail.com">
-<div style="display:flex;gap:8px"><select id="regIndic" style="width:130px"><option value="+229">🇧🇯 +229</option><option value="+234">🇳🇬 +234</option><option value="+228">🇹🇬 +228</option><option value="+233">🇬🇭 +233</option><option value="+225">🇨🇮 +225</option><option value="+237">🇨🇲 +237</option><option value="+55">🇧🇷 +55</option><option value="+33">🇫🇷 +33</option><option value="+1">🇺🇸 +1</option></select><input id="regPhone" placeholder="Numéro sans indicatif ex: 96000000" inputmode="numeric"></div>
+<div style="display:flex;gap:8px"><select id="regIndic" style="width:130px"><option value="+229">🇧🇯 +229</option><option value="+234">🇳🇬 +234</option><option value="+228">🇹🇬 +228</option><option value="+233">🇬🇭 +233</option><option value="+225">🇨🇮 +225</option><option value="+237">🇨🇲 +237</option><option value="+55">🇧🇷 +55</option><option value="+33">🇫🇷 +33</option><option value="+1">🇺🇸 +1</option></select><input id="regPhone" placeholder="Numéro sans 0 ex: 15600000" inputmode="numeric"></div>
 <select id="regCountry"><option>Bénin 🇧🇯</option><option>Nigeria 🇳🇬</option><option>Togo 🇹🇬</option><option>Ghana 🇬🇭</option><option>Brésil 🇧🇷</option><option>France 🇫🇷</option><option>USA 🇺🇸</option><option>Autre 🌍</option></select>
 <select id="regLang"><option>Français</option><option>English</option><option>Português</option><option>Fon</option><option>Yoruba</option></select>
 <input id="regPass" type="password" placeholder="Mot de passe (8+ , Majuscule, chiffre, symbole)" oninput="checkStrength(this.value)">
@@ -55,31 +61,32 @@ input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px soli
 <input id="regPass2" type="password" placeholder="Confirme ton mot de passe">
 <label style="font-size:13px"><input type="checkbox" id="regCGU" style="width:auto"> Je certifie que mes infos sont réelles. Je suis un humain.</label>
 <div id="regErr" class="err"></div><div id="regOk" class="ok"></div>
-<button class="btn" onclick="doRegister()">🛡️ VÉRIFIER ET CRÉER MON PASSEPORT 2100</button>
-<p class="small" style="text-align:center">L'IA vérifie : Email unique • Téléphone unique • Mot de passe fort • Pas de faux</p>
+<button class="btn-gold" onclick="doRegister()">🛡️ CRÉER MON PASSEPORT UNILANG</button>
+<p class="small" style="text-align:center">IA Anti-Faux : Email unique • Téléphone unique • Humain vérifié</p>
 </div>
-
-<!-- CONNEXION -->
 <div id="formCo" style="display:none">
 <input id="logEmail" type="email" placeholder="Ton email">
 <input id="logPass" type="password" placeholder="Ton mot de passe">
 <div id="logErr" class="err"></div>
-<button class="btn" onclick="doLogin()">🚀 ENTRER DANS UNILANG 2100</button>
-<button class="btn2" onclick="forgotPass()">Mot de passe oublié ? Recevoir un email</button>
+<button class="btn" onclick="doLogin()">🚀 ENTRER DANS UNILANG</button>
+<button class="btn2" onclick="forgotPass()">Mot de passe oublié ?</button>
 </div>
+<p style="text-align:center;font-size:11px;color:#94A3B8">UNILANG © Vision 2100 • Fondé par Paterne GANDJI • Parakou, Bénin → Monde</p>
 </div>
 </div>
 
 <div class="wrap" id="mainApp" style="display:none">
+<div class="hero"><div style="font-size:48px">🌍💬</div><h1>UNILANG</h1><p class="small" style="color:#DBEAFE">Bienvenue. Ici, tout le monde se comprend.</p><div class="gold-bar" style="background:#FFD700"></div></div>
+
 <div class="card"><div class="flex"><div class="avatar" id="myAv">?</div><div><b id="myName">...</b> <span id="verifyBadge"></span><div class="small" id="myInfo"></div><div class="small" id="myContact"></div></div></div><button class="btn2" id="btnVerify" onclick="resendVerify()" style="display:none">📧 Renvoyer email de vérification</button><div class="small" id="verifyHint"></div></div>
 
-<div class="card" style="background:linear-gradient(135deg,#7c3aed,#06b6d4,#ec4899);padding:2px"><div style="background:#0a0620;border-radius:18px;padding:14px"><b>🤖 UNILANG AI • CERVEAU MONDIAL</b><p class="small" id="aiStatus">Je scanne le monde... Sport • Tech • Économie • Science</p><button class="btn" onclick="forceAI()">⚡ GÉNÉRER UNE INFO</button></div></div>
+<div class="card" style="background:linear-gradient(135deg,#0B4F9C,#1E40AF);color:#fff"><b>🤖 UNILANG AI • CERVEAU MONDIAL</b><p class="small" style="color:#DBEAFE" id="aiStatus">Je scanne 195 pays en temps réel... Sport • Tech • Économie • Science</p><button class="btn-gold" onclick="forceAI()">⚡ GÉNÉRER UNE INFO</button></div>
 
-<div class="tabs"><button id="tFeed" class="active" onclick="showTab('feed')">🌐 FIL</button><button id="tMembers" onclick="showTab('members')">👥 MONDE <span id="cntM">0</span></button><button id="tProfil" onclick="showTab('profil')">👤 MOI</button></div>
+<div class="tabs"><button id="tFeed" class="active" onclick="showTab('feed')">🌐 FIL</button><button id="tMembers" onclick="showTab('members')">👥 MONDE <span id="cntM">0</span></button><button id="tProfil" onclick="showTab('profil')">👤 PASSEPORT</button></div>
 
-<div id="pFeed"><div class="card"><textarea id="postText" rows="2" placeholder="Parle au monde de 2100..."></textarea><select id="myLangSelect" onchange="changeLang(this.value)"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="pt">🇧🇷 Português</option><option value="es">🇪🇸 Español</option><option value="ar">🇸🇦 Arabe</option></select><button class="btn" onclick="publish()">🚀 PUBLIER</button></div><div id="feed"></div></div>
+<div id="pFeed"><div class="card"><textarea id="postText" rows="2" placeholder="Parle au monde... Le monde te comprend."></textarea><select id="myLangSelect" onchange="changeLang(this.value)"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="pt">🇧🇷 Português</option><option value="es">🇪🇸 Español</option><option value="ar">🇸🇦 Arabe</option></select><button class="btn" onclick="publish()">🚀 PUBLIER AU MONDE</button></div><div id="feed"></div></div>
 <div id="pMembers" style="display:none"><div id="membersList"></div></div>
-<div id="pProfil" style="display:none"><div class="card"><b>👤 MON PASSEPORT</b><p class="small" id="profilDetail"></p><button class="btn2" onclick="logout()">Déconnexion</button></div></div>
+<div id="pProfil" style="display:none"><div class="card"><b>👤 MON PASSEPORT UNILANG</b><p class="small" id="profilDetail"></p><button class="btn2" onclick="logout()">Déconnexion</button></div></div>
 </div>
 
 <script>
@@ -89,12 +96,11 @@ let me=null, myId=null, userLang=localStorage.getItem('unilang_lang')||'fr';
 function showErr(id,msg){let e=document.getElementById(id);e.style.display='block';e.textContent='⛔ '+msg;}
 function hideErr(id){document.getElementById(id).style.display='none';}
 function authTab(t){document.getElementById('formIns').style.display=t==='ins'?'block':'none';document.getElementById('formCo').style.display=t==='co'?'block':'none';}
-function checkStrength(p){let s=0;if(p.length>=8)s+=25;if(/[A-Z]/.test(p))s+=25;if(/[0-9]/.test(p))s+=25;if(/[^A-Za-z0-9]/.test(p))s+=25;let b=document.getElementById('strBar');b.style.width=s+'%';b.style.background=s<50?'#ff0033':s<100?'#ffaa00':'#22ff88';document.getElementById('strTxt').textContent=s<50?'Faible - Ajoute Majuscule + Chiffre + Symbole':s<100?'Moyen - Encore un peu':'Fort - Passeport sécurisé ✅';}
+function checkStrength(p){let s=0;if(p.length>=8)s+=25;if(/[A-Z]/.test(p))s+=25;if(/[0-9]/.test(p))s+=25;if(/[^A-Za-z0-9]/.test(p))s+=25;let b=document.getElementById('strBar');b.style.width=s+'%';b.style.background=s<50?'#EF4444':s<100?'#F59E0B':'#22C55E';document.getElementById('strTxt').textContent=s<50?'Faible - Ajoute Majuscule + Chiffre + Symbole':s<100?'Moyen - Encore un peu':'Fort - Passeport sécurisé ✅';}
 function isRealName(n){return /^[A-Za-zÀ-ÿ' -]{3,40}$/.test(n) && !/(.)\1\1\1/.test(n) && !/test|aaa|xxx|1234/i.test(n);}
 function isRealEmail(e){return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(e) && !/test|fake|aaa/i.test(e);}
 function isStrongPass(p){return p.length>=8 && /[A-Z]/.test(p) && /[0-9]/.test(p) && /[^A-Za-z0-9]/.test(p);}
 function cleanPhone(indic,raw){let r=raw.replace(/\D/g,'');if(r.startsWith('0'))r=r.slice(1);return indic+r;}
-
 async function doRegister(){
 hideErr('regErr');
 const name=document.getElementById('regName').value.trim(), email=document.getElementById('regEmail').value.trim().toLowerCase(), indic=document.getElementById('regIndic').value, phoneRaw=document.getElementById('regPhone').value.trim(), country=document.getElementById('regCountry').value, lang=document.getElementById('regLang').value, pass=document.getElementById('regPass').value, pass2=document.getElementById('regPass2').value;
@@ -102,28 +108,26 @@ if(!isRealName(name)) return showErr('regErr','Nom faux. Mets ton vrai nom, 3 le
 if(!isRealEmail(email)) return showErr('regErr','Email invalide. Mets un vrai email ex: nom@gmail.com');
 let phone=cleanPhone(indic,phoneRaw); if(phone.replace(/\D/g,'').length<9||phone.replace(/\D/g,'').length>15) return showErr('regErr','Numéro invalide. Vérifie ton numéro, sans espace.');
 if(!isStrongPass(pass)) return showErr('regErr','Mot de passe faible. Il faut 8 caractères + 1 MAJUSCULE + 1 chiffre + 1 symbole ex: Paterne@2026');
-if(pass!==pass2) return showErr('regErr','Les 2 mots de passe ne sont pas identiques. Vérifie.');
+if(pass!==pass2) return showErr('regErr','Les 2 mots de passe ne sont pas identiques.');
 if(!document.getElementById('regCGU').checked) return showErr('regErr','Coche la case : Je certifie que mes infos sont réelles.');
-// ANTI-DOUBLON : vérifie email et téléphone dans la base
 try{
 let snap=await db.ref('users_by_email').once('value');let byEmail=snap.val()||{};
 let keyEmail=email.replace(/[.]/g,'_'); if(byEmail[keyEmail]) return showErr('regErr','⚠️ Cet email existe déjà ! Va sur SE CONNECTER.');
 let snap2=await db.ref('users_by_phone').once('value');let byPhone=snap2.val()||{};
-let keyPhone=phone.replace(/\+/g,''); if(byPhone[keyPhone]) return showErr('regErr','⚠️ Ce numéro existe déjà ! Un numéro = Un compte. Va te connecter.');
-// Crée compte Firebase Auth
+let keyPhone=phone.replace(/\+/g,''); if(byPhone[keyPhone]) return showErr('regErr','⚠️ Ce numéro existe déjà ! Un numéro = Un compte.');
 let cred=await auth.createUserWithEmailAndPassword(email,pass);
 await cred.user.sendEmailVerification();
-myId=cred.user.uid;
-me={name,email,phone,country,lang,joined:Date.now(),verified:false,uid:myId};
+myId=cred.user.uid;me={name,email,phone,country,lang,joined:Date.now(),verified:false,uid:myId};
 await db.ref('members/'+myId).set(me);
 await db.ref('users_by_email/'+keyEmail).set(myId);
 await db.ref('users_by_phone/'+keyPhone).set(myId);
-document.getElementById('regOk').style.display='block';document.getElementById('regOk').textContent='✅ Compte créé ! Vérifie ta boîte mail pour valider ton email. Bienvenue en 2100, '+name+' !';
+document.getElementById('regOk').style.display='block';document.getElementById('regOk').textContent='✅ Compte créé ! Vérifie ta boîte mail. Bienvenue dans UNILANG, '+name+' !';
 setTimeout(()=>{enterApp();},1200);
 }catch(e){
 if(e.code==='auth/email-already-in-use') showErr('regErr','Cet email existe déjà. Connecte-toi.');
 else if(e.code==='auth/weak-password') showErr('regErr','Mot de passe trop faible.');
 else if(e.code==='auth/invalid-email') showErr('regErr','Email invalide.');
+else if(e.code==='auth/configuration-not-found') showErr('regErr','⚠️ Va dans Firebase > Authentication > E-mail / Mot de passe > ACTIVER > Enregistrer, puis réessaie.');
 else showErr('regErr','Erreur: '+e.message);
 }
 }
@@ -148,12 +152,11 @@ document.getElementById('myContact').textContent=(me.email||'')+' • '+(me.phon
 document.getElementById('myAv').textContent=me.name.charAt(0).toUpperCase();
 document.getElementById('verifyBadge').innerHTML=verified?'<span class="verified">✅ VÉRIFIÉ</span>':'<span class="notver">⚠️ EMAIL NON VÉRIFIÉ</span>';
 document.getElementById('btnVerify').style.display=verified?'none':'block';
-document.getElementById('verifyHint').textContent=verified?'Ton identité est confirmée.':'Vérifie ta boîte mail pour valider ton compte et débloquer tout.';
-document.getElementById('profilDetail').innerHTML=`<b>${me.name}</b><br>Email: ${me.email}<br>Téléphone: ${me.phone}<br>Pays: ${me.country}<br>Langue: ${me.lang}<br>Statut: ${verified?'✅ Vérifié':'⚠️ En attente de vérification'}`;
+document.getElementById('verifyHint').textContent=verified?'Ton identité est confirmée.':'Vérifie ta boîte mail pour valider ton compte.';
+document.getElementById('profilDetail').innerHTML=`<b>${me.name}</b><br>Email: ${me.email}<br>Téléphone: ${me.phone}<br>Pays: ${me.country}<br>Langue: ${me.lang}<br>Statut: ${verified?'✅ Vérifié':'⚠️ En attente'}`;
 document.getElementById('myLangSelect').value=userLang;
 }
 auth.onAuthStateChanged(u=>{if(u){enterApp();}else{document.getElementById('authScreen').style.display='block';document.getElementById('mainApp').style.display='none';}});
-
 const AI_NEWS=[{cat:"⚽ SPORT",text:"INCROYABLE ! Le Bénin bat le Nigeria 3-2 à la 92e minute ! Tout le stade est en feu !"},{cat:"🚀 TECH",text:"Tesla dévoile un robot qui parle 100 langues. UNILANG l'avait prédit."},{cat:"📈 ÉCONOMIE",text:"L'Afrique devient la première puissance des startups. Le monde regarde Cotonou."},{cat:"🧠 IA",text:"DeepSeek et Meta veulent acheter UNILANG. UNILANG connecte les humains, pas les machines."},{cat:"🎬 MÉDIA",text:"Le film africain le plus vu au monde : 500M vues en 24h."},{cat:"🎵 MUSIQUE",text:"Un artiste béninois N°1 mondial avec une chanson en Fon."}];
 let aiI=0;function forceAI(){let n=AI_NEWS[aiI%AI_NEWS.length];aiI++;db.ref('posts').push({text:n.text,cat:n.cat,name:"UNILANG AI 🤖",country:"Monde 🌍",time:Date.now(),likes:50,isAI:true});document.getElementById('aiStatus').textContent="Nouvelle info: "+n.cat;}
 setInterval(forceAI,30000);
@@ -162,8 +165,4 @@ function publish(){if(!me) return alert('Connecte-toi');let text=document.getEle
 function changeLang(v){userLang=v;localStorage.setItem('unilang_lang',v);}
 function speak(text){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=userLang==='fr'?'fr-FR':userLang==='en'?'en-US':userLang==='pt'?'pt-BR':userLang==='es'?'es-ES':'ar-SA';speechSynthesis.speak(u);}
 function likePost(id,cur){db.ref('posts/'+id+'/likes').set(cur+1);}
-db.ref('posts').limitToLast(60).on('value',snap=>{let d=snap.val()||{};let list=Object.entries(d).map(([id,v])=>({id,...v})).reverse();document.getElementById('feed').innerHTML=list.map(p=>`<div class="post"><div class="flex"><div class="avatar">${p.isAI?'🤖':(p.name||'?').charAt(0)}</div><div><b>${p.name||''}</b><div class="small">${p.country||''} • ${new Date(p.time).toLocaleString()}</div></div><span style="margin-left:auto;font-size:11px;background:#ffffff22;padding:4px 8px;border-radius:20px">${p.cat||''}</span></div><p>${p.text}</p><div class="actions"><button onclick="likePost('${p.id}',${p.likes||0})">❤️ ${p.likes||0}</button><button onclick="speak('${(p.text||'').replace(/'/g,'').slice(0,150)}')">🔊 ÉCOUTER</button></div></div>`).join('');});
-db.ref('members').on('value',snap=>{let d=snap.val()||{};let list=Object.values(d);document.getElementById('cntM').textContent=list.length;document.getElementById('membersList').innerHTML=list.map(m=>`<div class="member"><div class="avatar">${m.name.charAt(0)}</div><div style="flex:1"><b>${m.name} ✅</b><div class="small">${m.country} • ${m.lang} • ${m.phone||''}</div></div><div class="dot"></div></div>`).join('');});
-</script>
-</body>
-  </html>
+db.ref('posts').limitToLast(60).on('value',snap=>{let d=snap.val()||{};let list=Object.entries(d).map(([id,v])=>({id,...v})).reverse();document.getElementById('feed').innerHTML=list.map(p=>`<div class="post"><div class="flex"><div class="avatar">${p.isAI?'🤖':(p.name||'?').charAt(0)}</div><div><b>${p.name||''}</b><div class="small">${p.country||''} • ${new Date(p.time).toLocaleString()}</div></div><span style="margin-left:auto;font-size:11px;background:#EEF2FF;padding:4px 8px;border-radius:20px">${p.cat||''}</span></div><p>${p.text}</p><div class="actions"><button onclick="likePost('${p.id}',${p.likes||0})">❤️ ${p.likes

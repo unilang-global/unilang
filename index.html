@@ -3,107 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNILANG 2100</title>
+<title>UNILANG - Le Monde Se Sent</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:system-ui;background:#010108;color:white;overflow-x:hidden}
-.cosmos{position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,#7c3aed 0%,transparent 35%),radial-gradient(circle at 80% 20%,#00e5ff 0%,transparent 30%),radial-gradient(circle at 50% 90%,#f59e0b 0%,transparent 35%),#010108;z-index:-1}
-.orb{position:fixed;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#fff,#00e5ff,#7c3aed,transparent);opacity:.55;animation:float 6s infinite;right:-40px;top:60px;z-index:-1} @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-18px)}100%{transform:translateY(0)}}
-.top{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px);background:rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.15)}
-.logo{font-weight:900;font-size:21px} .logo span{background:linear-gradient(90deg,#00e5ff,#fbbf24,#f472b6);padding:5px 11px;border-radius:14px;color:#111}
-.live{background:#00e5ff;color:#111;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:900}
-.center{max-width:580px;margin:0 auto;padding:12px}
-.card{background:rgba(255,255,255,.95);color:#111;border-radius:28px;padding:20px;box-shadow:0 20px 60px rgba(0,229,255,.25)}
-input,select{width:100%;padding:14px;margin:7px 0;border:1px solid #e5e7eb;border-radius:16px;font-size:15px;background:white}
-.btn{width:100%;padding:15px;background:linear-gradient(90deg,#00e5ff,#7c3aed,#f59e0b);color:white;border:none;border-radius:16px;font-weight:900;font-size:16px} .btnGold{background:linear-gradient(90deg,#fbbf24,#f59e0b);color:#111} .btnGreen{background:#22c55e;color:white}
-.avatar{width:96px;height:96px;border-radius:32px;background:linear-gradient(135deg,#00e5ff,#7c3aed,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:34px;overflow:hidden;margin:0 auto;border:3px solid #00e5ff;box-shadow:0 0 30px #00e5ff} .avatar img{width:100%;height:100%;object-fit:cover}
-.emos{display:flex;gap:6px} .emoBtn{flex:1;font-size:24px;padding:11px 0;background:#f1f5f9;border-radius:16px;border:2px solid transparent} .emoBtn.on{border-color:#00e5ff;background:#e0f7ff}
-.tabs{display:flex;gap:6px;flex-wrap:wrap} .tab{flex:1;min-width:58px;padding:11px 3px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:16px;text-align:center;font-weight:800;font-size:11px} .tab.on{background:white;color:#111}
-.post{background:white;color:#111;border-radius:22px;padding:14px;margin:9px 0} .postGold{border:3px solid #fbbf24;box-shadow:0 0 25px rgba(245,158,11,.5)}
-.msgs{height:30vh;overflow:auto;background:white;border-radius:20px;padding:12px} .me{background:#111;color:white;padding:9px;border-radius:14px 14px 4px 14px;margin:7px 0 7px 40px} .other{background:#f1f5f9;color:#111;padding:9px;border-radius:14px 14px 14px 4px;margin:7px 40px 7px 0}
-.small{font-size:11px;opacity:.6} .row{display:flex;gap:7px;margin-top:8px} .row input{flex:1;background:white}
-.badge{display:inline-block;background:#e0f7ff;padding:3px 9px;border-radius:20px;font-size:11px} .badgeGold{background:linear-gradient(90deg,#fbbf24,#f59e0b);color:#111;font-weight:900}
-.hidden{display:none} video{width:100%;border-radius:16px;margin-top:7px;background:#000}
-.vidThumb{height:140px;border-radius:16px;background:linear-gradient(135deg,#00e5ff,#7c3aed,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:52px}
-.splash{text-align:center} .splash h1{font-size:48px;line-height:.95;margin:12px 0;background:linear-gradient(90deg,#fff,#00e5ff,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.langTag{font-size:12px;background:#00e5ff;color:#111;padding:4px 10px;border-radius:20px;font-weight:800}
-.two{display:flex;gap:7px} .two>*{flex:1} .lbl{font-weight:800;font-size:12px;margin:10px 0 2px} .gender{display:flex;gap:7px} .gender label{flex:1;background:#f1f5f9;padding:11px;border-radius:14px;font-size:13px;display:flex;justify-content:space-between;align-items:center} .gender input{width:auto}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui;background:#05020a;color:white;overflow-x:hidden}
+.cosmos{position:fixed;inset:0;background:radial-gradient(circle at 50% 10%,#f472b6 0%,transparent 35%),radial-gradient(circle at 20% 80%,#00e5ff 0%,transparent 35%),radial-gradient(circle at 80% 90%,#fbbf24 0%,transparent 35%),#05020a;z-index:-2}
+.tear{position:fixed;font-size:22px;animation:fall 7s linear infinite;opacity:.7;z-index:-1} @keyframes fall{0%{transform:translateY(-20px)}100%{transform:translateY(110vh)}}
+.top{position:sticky;top:0;z-index:20;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px);background:rgba(0,0,0,.35)}
+.logo{font-weight:900;font-size:20px;cursor:pointer} .logo span{background:linear-gradient(90deg,#f472b6,#fbbf24,#00e5ff);padding:6px 11px;border-radius:14px;color:#111}
+.heartBtn{background:#ff2d55;color:white;border:none;padding:8px 14px;border-radius:20px;font-weight:900;cursor:pointer}
+.center{max-width:620px;margin:0 auto;padding:12px}
+.card{background:rgba(255,255,255,.97);color:#111;border-radius:28px;padding:20px}
+input,select{width:100%;padding:15px;margin:7px 0;border:1.5px solid #e5e7eb;border-radius:16px;font-size:15px}
+.btn{width:100%;padding:17px;background:linear-gradient(90deg,#f472b6,#f59e0b,#00e5ff);color:white;border:none;border-radius:18px;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 12px 35px rgba(244,114,182,.5)} .btn:active{transform:scale(.97)} .btnGold{background:linear-gradient(90deg,#fbbf24,#f59e0b);color:#111} .btnGreen{background:#22c55e;color:white}
+.avatar{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle,#fff,#f472b6,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:42px;overflow:hidden;margin:0 auto;border:4px solid #f472b6;box-shadow:0 0 50px #f472b6} .avatar img{width:100%;height:100%;object-fit:cover}
+.auraRow{display:flex;gap:7px} .auraBtn{flex:1;padding:14px 0;border-radius:18px;border:3px solid transparent;font-size:26px;cursor:pointer;background:#f1f5f9} .auraBtn.on{border-color:#111;transform:scale(1.06)}
+.tabs{display:flex;gap:6px} .tab{flex:1;padding:12px 2px;background:rgba(255,255,255,.14);border-radius:16px;text-align:center;font-weight:800;font-size:11px;cursor:pointer} .tab.on{background:white;color:#111}
+.post{background:white;color:#111;border-radius:24px;padding:16px;margin:10px 0;box-shadow:0 10px 30px rgba(0,0,0,.15)} .postGold{border:3px solid #fbbf24}
+.msgs{height:28vh;overflow:auto;background:#fff5f7;border-radius:20px;padding:12px} .me{background:#111;color:white;padding:10px;border-radius:14px 14px 4px 14px;margin:7px 0 7px 30px} .other{background:white;color:#111;padding:10px;border-radius:14px 14px 14px 4px;margin:7px 30px 7px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.small{font-size:11px;opacity:.6} .row{display:flex;gap:7px} .row input{flex:1}
+.badge{display:inline-block;background:#ffe4e6;padding:4px 10px;border-radius:20px;font-size:11px} .badgeGold{background:linear-gradient(90deg,#fbbf24,#f59e0b);color:#111;font-weight:900}
+.hidden{display:none!important} video{width:100%;border-radius:16px;margin-top:7px;background:#000}
+.splash{text-align:center} .splash h1{font-size:54px;line-height:.95;background:linear-gradient(90deg,#fff,#f472b6,#fbbf24,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.notif{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#111;color:white;padding:12px 18px;border-radius:20px;font-weight:800;z-index:100;max-width:92%;text-align:center}
+.heartBig{font-size:84px;text-align:center;animation:beat 1.1s infinite;cursor:pointer;filter:drop-shadow(0 0 20px #ff2d55)} @keyframes beat{0%{transform:scale(1)}30%{transform:scale(1.25)}60%{transform:scale(1)}}
+.story{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:16px;text-align:left;line-height:1.6}
+.story b{color:#fbbf24}
+.teleport{display:flex;gap:7px;flex-wrap:wrap} .teleport button{flex:1;min-width:100px;padding:14px;border-radius:18px;border:none;font-weight:900;cursor:pointer;background:#f1f5f9}
+.capsule{background:linear-gradient(135deg,#fef3c7,#ffe4e6);border:2px dashed #f472b6;border-radius:20px;padding:14px;color:#111;margin:10px 0}
+.two{display:flex;gap:7px} .two>*{flex:1} .lbl{font-weight:800;font-size:12px;margin:10px 0 2px} .gender{display:flex;gap:7px} .gender label{flex:1;background:#f1f5f9;padding:11px;border-radius:14px;font-size:13px;display:flex;justify-content:space-between} .gender input{width:auto}
+.fadeIn{animation:fade 1.2s ease} @keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
 <body>
-<div class="cosmos"></div><div class="orb"></div>
-<div class="top"><div class="logo">✦ <span>UNILANG</span> <span style="background:#00e5ff">2100</span></div><div style="display:flex;gap:6px;align-items:center"><span class="langTag" id="langTag">🌍 AUTO</span><div class="live">● LIVE</div></div></div>
+<div class="cosmos"></div><div class="tear" style="left:10%">💧</div><div class="tear" style="left:45%;animation-delay:2s">💧</div><div class="tear" style="left:80%;animation-delay:4s">💧</div>
+<div class="top"><div class="logo" onclick="goHome()">✦ <span>UNILANG</span></div><button class="heartBtn" onclick="beatHeart()">💓 <span id="heartCount">12 480</span></button></div>
+<div id="notif" class="notif hidden"></div>
 
-<!-- ENTRÉE 2100 -->
-<div id="splash" class="center"><div class="splash"><div style="font-size:72px">✦👑🌍</div><h1 id="t_title">Le monde parle enfin la même langue.</h1><p id="t_sub" style="opacity:.9;font-size:16px">Vidéos du monde, infos du monde, gens du monde. Tout traduit dans TA langue, avec TON émotion.</p><p style="font-size:12px;opacity:.7" id="t_detect">UNILANG a détecté ta langue. Tu n'as rien à choisir.</p><button class="btn btnGold" onclick="goAuth()" id="t_enter">ENTRER DANS UNILANG 2100 👑 →</button></div></div>
+<!-- ENTRÉE QUI FAIT PLEURER -->
+<div id="splash" class="center"><div class="splash fadeIn"><div style="font-size:70px">💧👑🌍</div><h1>Tu as déjà<br>pleuré<br>parce que personne<br>ne te comprenait ?</h1>
+<div class="story fadeIn"><p>Imagine un enfant au Bénin.<br>Il parle à sa mère en Fon.<br>Personne d'autre dans le monde ne comprend.</p><p>Imagine une mère au Brésil.<br>Elle chante pour son enfant.<br>Personne d'autre ne comprend sa chanson.</p><p>Imagine un vieil homme au Japon.<br>Il a toute une vie à raconter.<br>Personne ne comprend sa langue.</p><p><b>Ils sont 8 milliards. Ils sont seuls. Dans la même langue : la solitude.</b></p><p>Et puis UNILANG est né.<br>Au Bénin.<br>Dans un petit téléphone.<br>Avec un grand cœur.</p><p><b>Et pour la première fois, le monde s'est senti.</b> 💓</p></div>
+<div class="heartBig" onclick="beatHeart()">💓</div><p><b id="heartText">12 480 cœurs battent avec toi</b><br><span style="font-size:12px;opacity:.7">Appuie. Quelqu'un, quelque part, va sentir ton cœur.</span></p>
+<div style="text-align:left;background:rgba(255,255,255,.08);padding:14px;border-radius:20px;font-size:14px;line-height:1.8">
+💓 <b>Cœur du Monde</b> - Tu n'es plus seul<br>
+✨ <b>Aura</b> - Ton émotion devient lumière<br>
+🌍 <b>Téléportation</b> - Vis au Brésil, au Japon<br>
+💌 <b>Capsule</b> - Écris à ton toi de demain<br>
+💬 <b>Parler</b> - Tout traduit, avec ton cœur<br>
+🤖 <b>IA qui sent</b> - Elle ne répond pas, elle te comprend
+</div>
+<button class="btn btnGold" style="margin-top:14px" onclick="goAuth()">JE VEUX ÊTRE COMPRIS 👑 💓 →</button><p style="font-size:11px;opacity:.6">Si tu pleures en lisant ça, c'est que tu es humain. Bienvenue.</p></div></div>
 
-<!-- CONNEXION - comme un vrai réseau -->
-<div id="auth" class="center hidden"><div class="card">
-<div style="text-align:center"><div style="font-size:36px">✦</div><h2 style="margin:6px 0" id="t_loginTitle">Se connecter</h2><p class="small" id="t_loginSub">Connecte-toi pour retrouver ton monde.</p></div>
-<label class="lbl" id="t_emailLbl">Email ou téléphone</label><input id="loginEmail" placeholder="ton@email.com">
-<label class="lbl" id="t_passLbl">Mot de passe</label><input id="loginPass" type="password" placeholder="••••••••">
-<button class="btn" onclick="doLogin()" id="t_loginBtn">SE CONNECTER</button>
-<p style="text-align:center"><a href="#" onclick="forgot();return false" id="t_forgot">Mot de passe oublié ?</a></p>
-<hr><button class="btn btnGreen" onclick="showSignup()" id="t_createBtn">CRÉER UN NOUVEAU COMPTE</button>
-<p class="small" style="text-align:center" id="t_demoHint">Démo : crée un compte, puis reconnecte-toi avec le même email + mot de passe.</p>
-</div></div>
+<div id="auth" class="center hidden"><div class="card"><h2 style="text-align:center">Bienvenue à la maison 💓</h2><p style="text-align:center" class="small">Ici, on ne te juge pas. On te comprend.</p><label class="lbl">Email</label><input id="loginEmail" placeholder="ton@email.com"><label class="lbl">Mot de passe</label><input id="loginPass" type="password" placeholder="••••••••"><button class="btn" onclick="doLogin()">ENTRER DANS MON MONDE 💓 →</button><hr><button class="btn btnGreen" onclick="showSignup()">JE SUIS NOUVEAU, JE VEUX ÊTRE COMPRIS</button></div></div>
 
-<!-- INSCRIPTION - même fonction que les grands réseaux, design UNILANG -->
-<div id="signup" class="center hidden"><div class="card">
-<div style="text-align:center"><h2 style="margin:4px 0" id="t_signTitle">Créer un compte</h2><p class="small" id="t_signSub">C'est rapide et gratuit. Le monde t'attend.</p></div>
-<div class="avatar" id="prev">👤</div><p style="text-align:center;font-weight:800" id="t_photo">📸 TA PHOTO</p><input type="file" accept="image/*" onchange="photo(this)">
-<div class="two"><input id="first" placeholder="Prénom"><input id="last" placeholder="Nom de famille"></div>
-<label class="lbl" id="t_birthLbl">Date de naissance</label><input id="birth" type="date">
-<label class="lbl" id="t_genderLbl">Genre</label><div class="gender"><label>Femme <input type="radio" name="g" value="Femme"></label><label>Homme <input type="radio" name="g" value="Homme" checked></label><label>Autre <input type="radio" name="g" value="Autre"></label></div>
-<label class="lbl" id="t_email2Lbl">Email ou téléphone</label><input id="signEmail" placeholder="ton@email.com">
-<label class="lbl" id="t_pass2Lbl">Nouveau mot de passe</label><input id="signPass" type="password" placeholder="••••••••">
-<label class="lbl" id="t_emo">Ton émotion :</label><div class="emos"><button class="emoBtn on" onclick="setEmo(this,'👑 Puissance')">👑</button><button class="emoBtn" onclick="setEmo(this,'🔥 Motivation')">🔥</button><button class="emoBtn" onclick="setEmo(this,'❤️ Amour')">❤️</button><button class="emoBtn" onclick="setEmo(this,'🙏 Paix')">🙏</button><button class="emoBtn" onclick="setEmo(this,'🌍 Monde')">🌍</button></div>
-<button class="btn btnGold" onclick="doSignup()" id="t_join">S'INSCRIRE DANS LE MONDE 👑 🌍</button>
-<p style="text-align:center"><a href="#" onclick="showLogin();return false" id="t_haveAccount">Tu as déjà un compte ? Se connecter</a></p>
-</div></div>
+<div id="signup" class="center hidden"><div class="card"><h2 style="text-align:center">Raconte-moi qui tu es 💓</h2><div class="avatar" id="prev" onclick="document.getElementById('photoInput').click()">👤</div><p style="text-align:center;font-weight:800">📸 TA PHOTO - Ton visage, ton histoire</p><input type="file" id="photoInput" accept="image/*" onchange="photo(this)" style="display:none"><div class="two"><input id="first" placeholder="Prénom"><input id="last" placeholder="Nom"></div><label class="lbl">Date de naissance - Le jour où le monde t'a eu</label><input id="birth" type="date"><label class="lbl">Genre</label><div class="gender"><label>Femme <input type="radio" name="g" value="Femme"></label><label>Homme <input type="radio" name="g" value="Homme" checked></label><label>Autre <input type="radio" name="g" value="Autre"></label></div><label class="lbl">Email</label><input id="signEmail" placeholder="ton@email.com"><label class="lbl">Mot de passe</label><input id="signPass" type="password" placeholder="••••••••"><label class="lbl">Comment va ton cœur aujourd'hui ? Choisis ton Aura :</label><div class="auraRow"><button type="button" class="auraBtn on" onclick="setAura(this,'puissance','#fbbf24')">👑<br><span style="font-size:10px">Puissance</span></button><button type="button" class="auraBtn" onclick="setAura(this,'amour','#f472b6')">❤️<br><span style="font-size:10px">Amour</span></button><button type="button" class="auraBtn" onclick="setAura(this,'paix','#22c55e')">🙏<br><span style="font-size:10px">Paix</span></button><button type="button" class="auraBtn" onclick="setAura(this,'triste','#00e5ff')">💧<br><span style="font-size:10px">Triste</span></button></div><button class="btn btnGold" onclick="doSignup()">JE REJOINS LE MONDE 💓 🌍</button><p style="text-align:center"><a href="#" onclick="showLogin();return false">Déjà là ? Reviens à la maison</a></p></div></div>
 
-<!-- APP -->
 <div id="app" class="center hidden">
-<div style="display:flex;justify-content:space-between;align-items:center"><b id="welcome"></b><button onclick="logout()" style="background:white;border:none;padding:7px 12px;border-radius:12px;font-weight:800">↩ <span id="t_logout">Quitter</span></button></div>
-<div class="tabs" style="margin-top:8px"><div class="tab on" id="tbFeed" onclick="show('feed')">🌍 <span data-k="feed">FIL</span></div><div class="tab" id="tbVideo" onclick="show('video')">🎬 <span data-k="video">VIDÉOS</span></div><div class="tab" id="tbMedia" onclick="show('media')">📺 <span data-k="media">MÉDIAS</span></div><div class="tab" id="tbChat" onclick="show('chat')">💬 <span data-k="chat">PARLER</span></div><div class="tab" id="tbIa" onclick="show('ia')">🤖 IA</div><div class="tab" id="tbSearch" onclick="show('search')">🔍 <span data-k="search">TROUVER</span></div></div>
-<div id="pFeed"><div class="post"><input id="feedText" placeholder="Parole du monde..."><input type="file" accept="image/*,video/*" onchange="mediaUp(this)"><div id="mediaPrev"></div><button class="btn btnGold" style="margin-top:7px" onclick="post()" id="t_post">PUBLIER AU MONDE 👑 🌍</button></div><div id="feedList"></div></div>
-<div id="pVideo" class="hidden"><div class="post"><div class="vidThumb">🎬</div><b id="t_v1">🌍 Vidéo du Monde - Bénin → Japon</b><p id="t_v1d">Un message en Fon, compris au Japon, au Brésil, partout.</p></div><div class="post"><div class="vidThumb">🎵</div><b>🎵 <span data-k="music">Musique du Monde</span></b></div><div class="post"><div class="vidThumb">⚽</div><b>⚽ <span data-k="sport">Sport du Monde</span></b></div></div>
-<div id="pMedia" class="hidden"><div id="mediaList"></div></div>
-<div id="pChat" class="hidden"><div class="post"><b>💬 <span data-k="chat">PARLER</span></b><div class="msgs" id="msgs"></div><div class="row"><input id="text" placeholder="Écris dans ta langue..."><button class="btn btnGold" style="width:65px" onclick="send()">➤</button></div></div></div>
-<div id="pIa" class="hidden"><div class="post"><b>🤖 UNILANG IA</b><div class="msgs" id="iaMsgs" style="height:26vh"></div><div class="row"><input id="iaText" placeholder="Demande à UNILANG IA..."><button class="btn" style="width:65px" onclick="askIa()">➤</button></div></div></div>
-<div id="pSearch" class="hidden"><div class="post"><b>🔍 <span data-k="search">TROUVER</span></b><input id="q" placeholder="Tape un nom..." oninput="doSearch(this.value)"><div id="searchOut"></div></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.1);padding:10px 12px;border-radius:18px"><b id="welcome"></b><button onclick="logout()" style="background:white;border:none;padding:8px 13px;border-radius:12px;font-weight:800">↩ Quitter</button></div>
+
+<div class="post" style="background:linear-gradient(135deg,#fff,#ffe4e6)"><b>💓 Aujourd'hui, comment va ton cœur ?</b><p class="small" id="auraQuestion">Dis-le. Le monde ne va pas te juger. Il va te sentir.</p><div class="auraRow" style="margin-top:8px"><button class="auraBtn" onclick="changeAura('puissance','#fbbf24','Puissance 👑')">👑</button><button class="auraBtn" onclick="changeAura('amour','#f472b6','Amour ❤️')">❤️</button><button class="auraBtn" onclick="changeAura('paix','#22c55e','Paix 🙏')">🙏</button><button class="auraBtn" onclick="changeAura('triste','#00e5ff','Triste 💧 - On est là')">💧</button></div><p id="auraName" style="font-weight:900">Ton Aura : Puissance 👑</p></div>
+
+<div class="post"><b>🌍 Téléportation - Où veux-tu être compris aujourd'hui ?</b><div class="teleport" style="margin-top:8px"><button onclick="teleport('🇧🇯 Bénin','fr')">🇧🇯 Bénin</button><button onclick="teleport('🇧🇷 Brésil','pt')">🇧🇷 Brésil</button><button onclick="teleport('🇯🇵 Japon','ja')">🇯🇵 Japon</button><button onclick="teleport('🇫🇷 France','fr')">🇫🇷 France</button><button onclick="teleport('🇺🇸 USA','en')">🇺🇸 USA</button></div><p id="teleportInfo" class="small" style="margin-top:8px">Tu es au Bénin. Quelqu'un ici te comprend déjà.</p></div>
+
+<div class="tabs" style="margin-top:10px"><div class="tab on" id="tbFeed" onclick="show('feed')">🌍 FIL</div><div class="tab" id="tbHeart" onclick="show('heart')">💓 CŒUR</div><div class="tab" id="tbCapsule" onclick="show('capsule')">💌 FUTUR</div><div class="tab" id="tbChat" onclick="show('chat')">💬 PARLER</div><div class="tab" id="tbIa" onclick="show('ia')">🤖 IA QUI SENT</div></div>
+
+<div id="pFeed"><div class="post"><div style="display:flex;gap:8px;align-items:center"><div class="avatar" id="feedAvatar" style="width:48px;height:48px;font-size:20px;margin:0">👤</div><input id="feedText" placeholder="Que sent ton cœur aujourd'hui ? Dis-le..."></div><input type="file" id="feedFile" accept="image/*,video/*" onchange="mediaUp(this)" style="display:none"><div class="row" style="margin-top:7px"><button onclick="document.getElementById('feedFile').click()" style="flex:1;padding:12px;border-radius:14px;border:none;background:#f1f5f9;font-weight:800">📸 Photo / 🎬 Vidéo</button><button onclick="startVoice('feedText')" style="flex:1;padding:12px;border-radius:14px;border:none;background:#ffe4e6;font-weight:800">🎤 Parler avec le cœur</button></div><div id="mediaPrev"></div><button class="btn btnGold" style="margin-top:7px" onclick="post()">PUBLIER AVEC MON CŒUR 💓</button></div><div id="feedList"></div></div>
+
+<div id="pHeart" class="hidden"><div class="post" style="text-align:center;background:linear-gradient(180deg,#fff,#ffe4e6)"><div class="heartBig" onclick="beatHeart()">💓</div><h2 id="heartBigText">12 480 cœurs battent avec toi</h2><p>Tu te sens seul ?<br>Appuie.<br>Quelque part, une mère au Brésil, un enfant au Bénin, un vieil homme au Japon viennent de sentir ton cœur battre.</p><p><b>Tu n'es plus seul. Tu ne l'as jamais été.</b></p><button class="btn btnGold" onclick="beatHeart()">ENVOYER MON CŒUR AU MONDE 💓</button><div id="heartFeed" style="text-align:left;margin-top:12px"></div></div></div>
+
+<div id="pCapsule" class="hidden"><div class="post"><b>💌 Capsule - Écris à ton toi qui pleure</b><p class="small">Un jour tu seras fort. Écris-le à ton toi d'aujourd'hui qui a peur.</p><input id="capsuleText" placeholder="Moi de demain, ne lâche pas, parce que..."><select id="capsuleWhen"><option value="demain">📅 Ouvrir demain - quand tu auras besoin</option><option value="semaine">📅 Dans 1 semaine</option><option value="an">📅 Dans 1 an - quand tu auras réussi</option></select><button class="btn btnGold" onclick="saveCapsule()">🔒 SCELLER MA LETTRE D'AMOUR 💌</button><div id="capsuleList"></div></div></div>
+
+<div id="pChat" class="hidden"><div class="post"><b>💬 PARLER - <span id="chatWith">Monde</span></b><div class="msgs" id="msgs"></div><div class="row"><input id="text" placeholder="Parle avec ton cœur..."><button class="btn btnGold" style="width:55px" onclick="send()">➤</button><button onclick="startVoice('text')" style="width:55px;border-radius:14px;border:none;background:#ffe4e6;font-size:18px">🎤</button></div></div></div>
+
+<div id="pIa" class="hidden"><div class="post"><b>🤖 IA QUI SENT - Elle ne répond pas, elle te comprend</b><div class="msgs" id="iaMsgs" style="height:26vh"></div><div class="row"><input id="iaText" placeholder="Dis-lui ce que tu sens..."><button class="btn" style="width:65px" onclick="askIa()">➤</button></div></div></div>
 </div>
 
 <script>
-// ===== 🔒 FONDATEUR CACHÉ - PERSONNE NE LE VOIT =====
-// Change cet email par TON vrai email de Fondateur. Seul cet email aura le badge or.
-// Ex: "patron@unilang.com"
-const FOUNDER_EMAIL = "fondateur@unilang.com";
-function isFounder(email){ return (email||"").toLowerCase().trim() === FOUNDER_EMAIL.toLowerCase(); }
-
-// ===== LANGUE AUTO =====
-const LANG=(navigator.language||'fr').toLowerCase();
-const L=LANG.startsWith('pt')?'pt':LANG.startsWith('en')?'en':LANG.startsWith('es')?'es':LANG.startsWith('ja')?'ja':'fr';
-const D={
-fr:{title:"Le monde parle enfin la même langue.",sub:"Vidéos du monde, infos du monde, gens du monde. Tout traduit dans TA langue, avec TON émotion.",detect:"UNILANG a détecté ta langue. Tu n'as rien à choisir.",enter:"ENTRER DANS UNILANG 2100 👑 →",loginTitle:"Se connecter",loginSub:"Connecte-toi pour retrouver ton monde.",emailLbl:"Email ou téléphone",passLbl:"Mot de passe",loginBtn:"SE CONNECTER",forgot:"Mot de passe oublié ?",createBtn:"CRÉER UN NOUVEAU COMPTE",demoHint:"Démo : crée un compte, puis reconnecte-toi avec le même email + mot de passe.",signTitle:"Créer un compte",signSub:"C'est rapide et gratuit. Le monde t'attend.",photo:"📸 TA PHOTO",birthLbl:"Date de naissance",genderLbl:"Genre",email2Lbl:"Email ou téléphone",pass2Lbl:"Nouveau mot de passe",emo:"Ton émotion :",join:"S'INSCRIRE DANS LE MONDE 👑 🌍",haveAccount:"Tu as déjà un compte ? Se connecter",logout:"Quitter",post:"PUBLIER AU MONDE 👑 🌍",feed:"FIL",video:"VIDÉOS",media:"MÉDIAS",chat:"PARLER",search:"TROUVER",world:"MONDE",music:"Musique du Monde",sport:"Sport du Monde",namePh:"",feedPh:"Parole du monde...",chatPh:"Écris dans ta langue...",iaPh:"Demande à UNILANG IA...",searchPh:"Tape un nom...",v1:"🌍 Vidéo du Monde - Bénin → Japon",v1d:"Un message en Fon, compris au Japon, au Brésil, partout.",lang:"🇫🇷 Français • Auto"},
-en:{title:"The world finally speaks the same language.",sub:"Videos of the world, news of the world, people of the world. All translated in YOUR language, with YOUR emotion.",detect:"UNILANG detected your language. You choose nothing.",enter:"ENTER UNILANG 2100 👑 →",loginTitle:"Log in",loginSub:"Log in to find your world.",emailLbl:"Email or phone",passLbl:"Password",loginBtn:"LOG IN",forgot:"Forgot password?",createBtn:"CREATE NEW ACCOUNT",demoHint:"Demo: create an account, then log in with same email + password.",signTitle:"Create an account",signSub:"It's fast and free. The world waits for you.",photo:"📸 YOUR PHOTO",birthLbl:"Date of birth",genderLbl:"Gender",email2Lbl:"Email or phone",pass2Lbl:"New password",emo:"Your emotion:",join:"JOIN THE WORLD 👑 🌍",haveAccount:"Already have an account? Log in",logout:"Log out",post:"POST TO THE WORLD 👑 🌍",feed:"FEED",video:"VIDEOS",media:"MEDIA",chat:"TALK",search:"FIND",world:"WORLD",music:"World Music",sport:"World Sport",namePh:"",feedPh:"Word of the world...",chatPh:"Write in your language...",iaPh:"Ask UNILANG AI...",searchPh:"Type a name...",v1:"🌍 World Video - Benin → Japan",v1d:"A message in Fon, understood in Japan, Brazil, everywhere.",lang:"🇺🇸 English • Auto"},
-pt:{title:"O mundo finalmente fala a mesma língua.",sub:"Vídeos do mundo, notícias do mundo, pessoas do mundo. Tudo traduzido na SUA língua, com SUA emoção.",detect:"UNILANG detectou sua língua. Você não escolhe nada.",enter:"ENTRAR NO UNILANG 2100 👑 →",loginTitle:"Entrar",loginSub:"Entre para reencontrar seu mundo.",emailLbl:"Email ou telefone",passLbl:"Senha",loginBtn:"ENTRAR",forgot:"Esqueceu a senha?",createBtn:"CRIAR NOVA CONTA",demoHint:"Demo: crie uma conta, depois entre com mesmo email + senha.",signTitle:"Criar uma conta",signSub:"É rápido e grátis. O mundo espera você.",photo:"📸 SUA FOTO",birthLbl:"Data de nascimento",genderLbl:"Gênero",email2Lbl:"Email ou telefone",pass2Lbl:"Nova senha",emo:"Sua emoção:",join:"ENTRAR NO MUNDO 👑 🌍",haveAccount:"Já tem uma conta? Entrar",logout:"Sair",post:"PUBLICAR PARA O MUNDO 👑 🌍",feed:"FEED",video:"VÍDEOS",media:"MÍDIA",chat:"FALAR",search:"ENCONTRAR",world:"MUNDO",music:"Música do Mundo",sport:"Esporte do Mundo",namePh:"",feedPh:"Palavra do mundo...",chatPh:"Escreva na sua língua...",iaPh:"Pergunte à UNILANG IA...",searchPh:"Digite um nome...",v1:"🌍 Vídeo do Mundo - Benin → Japão",v1d:"Uma mensagem em Fon, entendida no Japão, no Brasil, em todo lugar.",lang:"🇧🇷 Português • Auto"},
-es:{title:"El mundo por fin habla el mismo idioma.",sub:"Videos del mundo, noticias del mundo, gente del mundo. Todo traducido en TU idioma, con TU emoción.",detect:"UNILANG detectó tu idioma. No eliges nada.",enter:"ENTRAR EN UNILANG 2100 👑 →",loginTitle:"Iniciar sesión",loginSub:"Inicia sesión para reencontrar tu mundo.",emailLbl:"Correo o teléfono",passLbl:"Contraseña",loginBtn:"INICIAR SESIÓN",forgot:"¿Olvidaste tu contraseña?",createBtn:"CREAR CUENTA NUEVA",demoHint:"Demo: crea una cuenta, luego entra con mismo correo + contraseña.",signTitle:"Crear una cuenta",signSub:"Es rápido y gratis. El mundo te espera.",photo:"📸 TU FOTO",birthLbl:"Fecha de nacimiento",genderLbl:"Género",email2Lbl:"Correo o teléfono",pass2Lbl:"Nueva contraseña",emo:"Tu emoción:",join:"ENTRAR AL MUNDO 👑 🌍",haveAccount:"¿Ya tienes cuenta? Iniciar sesión",logout:"Salir",post:"PUBLICAR AL MUNDO 👑 🌍",feed:"FEED",video:"VIDEOS",media:"MEDIOS",chat:"HABLAR",search:"BUSCAR",world:"MUNDO",music:"Música del Mundo",sport:"Deporte del Mundo",namePh:"",feedPh:"Palabra del mundo...",chatPh:"Escribe en tu idioma...",iaPh:"Pregunta a UNILANG IA...",searchPh:"Escribe un nombre...",v1:"🌍 Video del Mundo - Benín → Japón",v1d:"Un mensaje en Fon, entendido en Japón, Brasil, en todas partes.",lang:"🇪🇸 Español • Auto"},
-ja:{title:"世界はついに同じ言語を話す。",sub:"世界の動画、世界のニュース、世界の人々。すべてあなたの言語で、あなたの感情で翻訳されます。",detect:"UNILANGがあなたの言語を検出しました。",enter:"UNILANG 2100に入る 👑 →",loginTitle:"ログイン",loginSub:"ログインして世界を再会する。",emailLbl:"メールまたは電話",passLbl:"パスワード",loginBtn:"ログイン",forgot:"パスワードを忘れた？",createBtn:"新しいアカウントを作成",demoHint:"デモ：アカウントを作成し、同じメール＋パスワードでログイン。",signTitle:"アカウントを作成",signSub:"速くて無料。世界が待っている。",photo:"📸 あなたの写真",birthLbl:"生年月日",genderLbl:"性別",email2Lbl:"メールまたは電話",pass2Lbl:"新しいパスワード",emo:"あなたの感情：",join:"世界に入る 👑 🌍",haveAccount:"すでにアカウントがある？ログイン",logout:"ログアウト",post:"世界に投稿 👑 🌍",feed:"フィード",video:"動画",media:"メディア",chat:"話す",search:"探す",world:"世界",music:"世界の音楽",sport:"世界のスポーツ",namePh:"",feedPh:"世界の言葉...",chatPh:"あなたの言語で書く...",iaPh:"UNILANG IAに聞く...",searchPh:"名前を入力...",v1:"🌍 世界の動画 - ベナン → 日本",v1d:"フォン語のメッセージ、日本、ブラジル、どこでも理解される。",lang:"🇯🇵 日本語 • Auto"}
-};
-const T=D[L]||D.fr;
-document.getElementById('langTag').innerText=T.lang;
-document.getElementById('t_title').innerText=T.title; document.getElementById('t_sub').innerText=T.sub; document.getElementById('t_detect').innerText=T.detect; document.getElementById('t_enter').innerText=T.enter;
-document.getElementById('t_loginTitle').innerText=T.loginTitle; document.getElementById('t_loginSub').innerText=T.loginSub; document.getElementById('t_emailLbl').innerText=T.emailLbl; document.getElementById('t_passLbl').innerText=T.passLbl; document.getElementById('t_loginBtn').innerText=T.loginBtn; document.getElementById('t_forgot').innerText=T.forgot; document.getElementById('t_createBtn').innerText=T.createBtn; document.getElementById('t_demoHint').innerText=T.demoHint;
-document.getElementById('t_signTitle').innerText=T.signTitle; document.getElementById('t_signSub').innerText=T.signSub; document.getElementById('t_photo').innerText=T.photo; document.getElementById('t_birthLbl').innerText=T.birthLbl; document.getElementById('t_genderLbl').innerText=T.genderLbl; document.getElementById('t_email2Lbl').innerText=T.email2Lbl; document.getElementById('t_pass2Lbl').innerText=T.pass2Lbl; document.getElementById('t_emo').innerText=T.emo; document.getElementById('t_join').innerText=T.join; document.getElementById('t_haveAccount').innerText=T.haveAccount; document.getElementById('t_logout').innerText=T.logout; document.getElementById('t_post').innerText=T.post;
-document.getElementById('feedText').placeholder=T.feedPh; document.getElementById('text').placeholder=T.chatPh; document.getElementById('iaText').placeholder=T.iaPh; document.getElementById('q').placeholder=T.searchPh;
-document.getElementById('t_v1').innerText=T.v1; document.getElementById('t_v1d').innerText=T.v1d;
-document.querySelectorAll('[data-k]').forEach(e=>{e.innerText=T[e.dataset.k]||e.innerText;});
-
-let PHOTO='', MEDIA='', MEDIA_TYPE='', NAME='', EMO='👑 Puissance', CURRENT=null, FROM=L, TO='en';
-const MEDIA_NEWS=[["📺 MÉDIAS MONDE","Le monde regarde UNILANG. Une seule app, toutes les langues, toutes les émotions.","🌍"],["📺 INFO BÉNIN","Le Bénin parle au monde. Une vidéo en Fon devient virale au Japon.","❤️"],["📺 INFO MONDE","Les médias du monde entier parlent d'UNILANG.","🔥"]];
-let mi=0;
-function goAuth(){document.getElementById('splash').classList.add('hidden');document.getElementById('auth').classList.remove('hidden');}
-function showLogin(){document.getElementById('signup').classList.add('hidden');document.getElementById('auth').classList.remove('hidden');}
-function showSignup(){document.getElementById('auth').classList.add('hidden');document.getElementById('signup').classList.remove('hidden');}
+const FOUNDER_EMAIL="fondateur@unilang.com";
+function isFounder(e){return (e||"").toLowerCase().trim()===FOUNDER_EMAIL.toLowerCase();}
+let LANG_MODE=localStorage.getItem('unilang_lang')||'auto';
+let LANG=(LANG_MODE==='auto'?(navigator.language||'fr'):(LANG_MODE)).toLowerCase();
+let L=LANG.startsWith('pt')?'pt':LANG.startsWith('en')?'en':LANG.startsWith('es')?'es':LANG.startsWith('ja')?'ja':'fr';
+let FROM=L, TO='en', AURA='puissance', AURA_COLOR='#fbbf24', CURRENT=null, PHOTO='', MEDIA='', MEDIA_TYPE='', NAME='Invité', EMO='👑 Puissance';
+let HEARTS=parseInt(localStorage.getItem('unilang_hearts')||'12480');
+document.getElementById('heartCount').innerText=HEARTS.toLocaleString(); document.getElementById('heartText').innerText=HEARTS.toLocaleString()+' cœurs battent avec toi';
+function toast(m){const n=document.getElementById('notif');n.innerText=m;n.classList.remove('hidden');clearTimeout(window._t);window._t=setTimeout(()=>n.classList.add('hidden'),3000);}
+function hideAll(){['splash','auth','signup','app'].forEach(id=>document.getElementById(id).classList.add('hidden'));}
+function goHome(){hideAll(); if(CURRENT) document.getElementById('app').classList.remove('hidden'); else document.getElementById('splash').classList.remove('hidden');}
+function goAuth(){hideAll(); document.getElementById('auth').classList.remove('hidden');}
+function showLogin(){hideAll(); document.getElementById('auth').classList.remove('hidden');}
+function showSignup(){hideAll(); document.getElementById('signup').classList.remove('hidden');}
 function photo(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{PHOTO=e.target.result;document.getElementById('prev').innerHTML=`<img src="${PHOTO}">`;};r.readAsDataURL(f);}
-function mediaUp(el){const f=el.files[0];if(!f)return;MEDIA_TYPE=f.type.startsWith('video
+function mediaUp(el){const f=el.files[0];if(!f)return;MEDIA_TYPE=f.type.startsWith('video')?'video':'image';const r=new FileReader();r.onload=e=>{MEDIA=e.target.result;document.getElementById('mediaPrev').innerHTML=MEDIA_TYPE==='video'?`<video src="${MEDIA}" controls></video>`:`<img src="${MEDIA}" style="width:100%;border-radius:16px;margin-top:7px">`;};r.readAsDataURL(f);}
+function setAura(b,name,color){document.querySelectorAll('.auraBtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');AURA=name;AURA_COLOR=color;applyAura();}
+function changeAura(name,color,label){AURA=name;AURA_COLOR=color;applyAura();document.getElementById('auraName').innerText='Ton Aura : '+label;if(name==='triste'){toast('💧 On est là. Ton cœur est fatigué, mais le monde bat avec toi.');}else{toast('✨ Ton Aura : '+label);}}
+function applyAura(){document.documentElement.style.setProperty('--aura',AURA_COLOR);if(CURRENT){CURRENT.aura=AURA;CURRENT.auraColor=AURA_COLOR;let u=getUsers().map(x=>x.email===CURRENT.email?CURRENT:x);saveUsers(u);}}
+function beatHeart(){HEARTS++;localStorage.setItem('unilang_hearts',HEARTS);document.getElementById('heartCount').innerText=HEARTS.toLocaleString();const hb=document.getElementById('heartBigText');if(hb)hb.innerText=HEARTS.toLocaleString()+' cœurs battent avec toi';document.getElementById('heartText').innerText=HEARTS.toLocaleString()+' cœurs battent avec toi';const feed=document.getElementById('heartFeed');if(feed)feed.innerHTML=`<div class="post"><b>💓 ${NAME} a envoyé son cœur</b><br><span class=small>Il y a 1 seconde • Le monde l'a senti. Tu n'es plus seul.</span></div>`+feed.innerHTML;toast('💓 Ton cœur vient d\'être senti au Brésil, au Japon, au Bénin.');}
+function teleport(country,lang){localStorage.setItem('unilang_lang',lang);document.getElementById('teleportInfo').innerText='✈️ Tu es maintenant '+country+'. Quelqu\'un ici veut te comprendre.';toast('✈️ Bienvenue '+country+' ! Quelqu\'un ici t\'attendait.');setTimeout(()=>location.reload(),1100);}
+function getUsers(){try{return JSON.parse(localStorage.getItem('unilang_users')||'[]')}catch(e){return []}}
+function saveUsers(u){localStorage.setItem('unilang_users',JSON.stringify(u))}
+function getPosts(){try{return JSON.parse(localStorage.getItem('unilang_posts')||'[]')}catch(e){return []}}
+function savePosts(p){localStorage.setItem('unilang_posts',JSON.stringify(p))}
+function getCapsules(){try{return JSON.parse(localStorage.getItem('unilang_capsules')||'[]')}catch(e){return []}}
+function saveCapsules(c){localStorage.setItem('unilang_capsules',JSON.stringify(c))}
+function doSignup(){const first=document.getElementById('first').value.trim(),last=document.getElementById('last').value.trim(),birth=document.getElementById('birth').value,gender=document.querySelector('input[name="g"]:checked')?.value||'Homme',email=document.getElementById('signEmail').value.trim().toLowerCase(),pass=document.getElementById('signPass').value;if(!first||!last||!email||!pass){toast('⚠️ Dis-nous ton prénom, ton nom, ton email.');return;}let users=getUsers();if(users.find(u=>u.email===email)){toast('Ce compte existe déjà. Reviens à la maison.');showLogin();return;}const user={first,last,birth,gender,email,pass,photo:PHOTO,emo:EMO,name:first+' '+last,founder:isFounder(email),aura:AURA,auraColor:AURA_COLOR};users.push(user);saveUsers(users);CURRENT=user;localStorage.setItem('unilang_current',email);toast('💓 Bienvenue à la maison, '+user.name);openApp();}
+function doLogin(){const email=document.getElementById('loginEmail').value.trim().toLowerCase(),pass=document.getElementById('loginPass').value;const user=getUsers().find(u=>u.email===email&&u.pass===pass);if(!user){toast('❌ Email ou mot de passe incorrect.');return;}CURRENT=user;localStorage.setItem('unilang_current',email);toast('💓 B

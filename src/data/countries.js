@@ -1,0 +1,18 @@
+export const COUNTRIES = [
+  { id:0, name:"Bénin", flag:"🇧🇯" }, { id:1, name:"Nigeria", flag:"🇳🇬" },
+  { id:2, name:"Togo", flag:"🇹🇬" }, { id:3, name:"Ghana", flag:"🇬🇭" },
+  { id:4, name:"Côte d'Ivoire", flag:"🇨🇮" }, { id:5, name:"Cameroun", flag:"🇨🇲" },
+  { id:6, name:"Sénégal", flag:"🇸🇳" }, { id:7, name:"Mali", flag:"🇲🇱" },
+  { id:8, name:"Burkina Faso", flag:"🇧🇫" }, { id:9, name:"Niger", flag:"🇳🇪" },
+  { id:10, name:"France", flag:"🇫🇷" }, { id:11, name:"Brésil", flag:"🇧🇷" },
+  { id:12, name:"USA", flag:"🇺🇸" }, { id:13, name:"Canada", flag:"🇨🇦" },
+  { id:14, name:"Angleterre", flag:"🇬🇧" }, { id:15, name:"Espagne", flag:"🇪🇸" },
+  { id:16, name:"Portugal", flag:"🇵🇹" }, { id:17, name:"Allemagne", flag:"🇩🇪" },
+  { id:18, name:"Italie", flag:"🇮🇹" }, { id:19, name:"Inde", flag:"🇮🇳" },
+  { id:20, name:"Chine", flag:"🇨🇳" }, { id:21, name:"Japon", flag:"🇯🇵" },
+  { id:22, name:"Russie", flag:"🇷🇺" }, { id:23, name:"Maroc", flag:"🇲🇦" },
+  { id:24, name:"Algérie", flag:"🇩🇿" }, { id:25, name:"Égypte", flag:"🇪🇬" },
+  { id:26, name:"Kenya", flag:"🇰🇪" }, { id:27, name:"Afrique du Sud", flag:"🇿🇦" },
+  { id:28, name:"Mexique", flag:"🇲🇽" }, { id:29, name:"Haïti", flag:"🇭🇹" },
+  { id:30, name:"Autre", flag:"🌍" },
+]

@@ -7,162 +7,129 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',system-ui;background:#F8FAFF;color:#111;overflow-x:hidden}
-header{position:sticky;top:0;z-index:50;background:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #FFD700;box-shadow:0 4px 20px rgba(0,0,0,.08)}
-.logo-main{font-weight:900;font-size:22px;color:#0B4F9C;letter-spacing:1px;line-height:1}
-.logo-sub{font-size:9px;color:#C9A227;letter-spacing:2.5px;font-weight:800}
-.live{background:#0B4F9C;color:#fff;padding:6px 11px;border-radius:20px;font-size:11px;font-weight:900}
-.wrap{max-width:620px;margin:auto;padding:12px;padding-bottom:100px}
-.card{background:#fff;border:1px solid #E6EBF5;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 6px 24px rgba(11,79,156,.07)}
-input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px solid #D6DEEB;background:#F8FAFF;color:#111;margin:6px 0;font-size:15px;outline:none}
-input:focus{border-color:#0B4F9C;box-shadow:0 0 0 3px #0B4F9C22}
-.btn{background:linear-gradient(90deg,#0B4F9C,#FFD700);color:#fff;border:0;padding:15px;border-radius:16px;font-weight:900;width:100%;cursor:pointer;font-size:16px;text-transform:uppercase}
-.btn-gold{background:linear-gradient(90deg,#FFD700,#FFAA00);color:#111;border:0;padding:15px;border-radius:16px;font-weight:900;width:100%;cursor:pointer;font-size:16px}
-.btn2{background:#EEF2FF;color:#0B4F9C;border:1px solid #D6DEEB;padding:12px;border-radius:12px;width:100%;font-weight:800;cursor:pointer;margin-top:8px}
-.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:13px;border:1px solid #D6DEEB;background:#fff;color:#111;border-radius:16px;font-weight:900;cursor:pointer}.tabs button.active{background:#0B4F9C;color:#fff}
-.post{background:#fff;border:1px solid #E6EBF5;border-radius:20px;padding:14px;margin-bottom:12px}
-.avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;background:linear-gradient(135deg,#0B4F9C,#FFD700);color:#fff}
-.flex{display:flex;gap:10px;align-items:center}.small{font-size:12px;color:#64748B}
-.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.actions button{border:1px solid #E6EBF5;background:#F8FAFF;color:#111;padding:8px 13px;border-radius:20px;cursor:pointer}
-.member{display:flex;gap:10px;align-items:center;background:#fff;padding:11px;border-radius:16px;margin-bottom:8px;border:1px solid #E6EBF5}
-.dot{width:10px;height:10px;background:#22C55E;border-radius:50%}
-.err{background:#FEE2E2;border:1px solid #EF4444;padding:10px;border-radius:12px;font-size:13px;margin:8px 0;display:none}
-.ok{background:#DCFCE7;border:1px solid #22C55E;padding:10px;border-radius:12px;font-size:13px;margin:8px 0;display:none}
-.strength{height:8px;border-radius:10px;background:#E2E8F0;margin:4px 0;overflow:hidden}.strength div{height:100%;width:0%;transition:.3s}
-.verified{color:#16A34A;font-weight:900;font-size:12px}.notver{color:#D97706;font-size:12px;font-weight:800}
-.auth-screen{position:fixed;inset:0;background:#F8FAFF;z-index:100;overflow:auto;padding:14px}
-.auth-box{max-width:500px;margin:10px auto;background:#fff;border:2px solid #FFD700;border-radius:28px;padding:20px;box-shadow:0 20px 60px rgba(11,79,156,.15)}
-.gold-bar{height:4px;background:linear-gradient(90deg,#0B4F9C,#FFD700,#0B4F9C);border-radius:10px}
-.stat{display:flex;gap:8px;text-align:center;margin:12px 0}.stat div{flex:1;background:#F8FAFF;padding:10px;border-radius:16px;border:1px solid #E6EBF5}
-.hero{background:linear-gradient(135deg,#0B4F9C,#1D4ED8);border-radius:24px;padding:20px;text-align:center;color:#fff}
-.hero h1{font-size:28px;margin:6px 0}
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',system-ui;background:#000;color:#fff;overflow-x:hidden}
+header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.92);backdrop-filter:blur(20px);padding:11px 13px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #FFD700}
+.logo-main{font-weight:900;font-size:23px;letter-spacing:2px}.logo-main span{color:#FFD700}.logo-sub{font-size:9px;color:#FFD700;letter-spacing:3px;font-weight:800}
+.live{background:linear-gradient(90deg,#FFD700,#FFAA00);color:#000;padding:6px 11px;border-radius:20px;font-size:11px;font-weight:900}
+.wrap{max-width:640px;margin:auto;padding:12px;padding-bottom:110px;position:relative;z-index:1}
+.card{background:rgba(255,255,255,.07);backdrop-filter:blur(25px);border:1px solid #FFD70044;border-radius:22px;padding:15px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px solid #FFD70055;background:#0A0A0A;color:#fff;margin:6px 0;font-size:15px;outline:none}
+input:focus,select:focus{border-color:#FFD700;box-shadow:0 0 20px #FFD70044}
+.btn-gold{background:linear-gradient(90deg,#FFD700,#FFAA00,#FFD700);color:#000;border:0;padding:16px;border-radius:16px;font-weight:900;width:100%;cursor:pointer;font-size:16px;box-shadow:0 0 30px #FFD70066;text-transform:uppercase}
+.btn-blue{background:#0B4F9C;color:#fff;border:0;padding:14px;border-radius:14px;font-weight:900;width:100%;cursor:pointer}
+.btn2{background:#1A1A1A;color:#fff;border:1px solid #FFD70044;padding:11px;border-radius:12px;width:100%;font-weight:800;cursor:pointer;margin-top:8px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;flex-wrap:wrap}.tabs button{flex:1;min-width:78px;padding:11px 6px;border:1px solid #FFD70044;background:rgba(255,255,255,.07);color:#fff;border-radius:14px;font-weight:900;cursor:pointer;font-size:12px}.tabs button.active{background:linear-gradient(90deg,#FFD700,#FFAA00);color:#000}
+.post{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,215,0,.05));border:1px solid #FFD70033;border-radius:20px;padding:13px;margin-bottom:11px}
+.avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;background:linear-gradient(135deg,#FFD700,#0B4F9C);color:#fff}
+.flex{display:flex;gap:10px;align-items:center}.small{font-size:12px;color:#A5B4FC}
+.actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.actions button{border:1px solid #FFD70044;background:rgba(255,255,255,.1);color:#fff;padding:8px 12px;border-radius:20px;cursor:pointer}
+.member{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);padding:11px;border-radius:16px;margin-bottom:8px;border:1px solid #FFD70022}
+.dot{width:10px;height:10px;background:#00FF88;border-radius:50%;box-shadow:0 0 10px #00FF88}
+.err{background:#FF003322;border:1px solid #FF0033;padding:12px;border-radius:12px;font-size:14px;margin:8px 0;display:none;font-weight:800}
+.ok{background:#00FF8822;border:1px solid #22FF88;padding:12px;border-radius:12px;font-size:14px;margin:8px 0;display:none;font-weight:800}
+.strength{height:10px;border-radius:10px;background:#333;margin:4px 0;overflow:hidden}.strength div{height:100%;width:0%;transition:.3s}
+.verified{color:#00FF88;font-weight:900;font-size:12px}.notver{color:#FFAA00;font-size:12px;font-weight:800}
+.auth-screen{position:fixed;inset:0;background:#000;z-index:100;overflow:auto;padding:13px}
+.auth-box{max-width:540px;margin:8px auto;background:rgba(255,255,255,.05);border:2px solid #FFD700;border-radius:28px;padding:18px;box-shadow:0 0 60px #FFD70033}
+.gold-bar{height:4px;background:linear-gradient(90deg,#FFD700,#0B4F9C,#FFD700);border-radius:10px;background-size:200% 100%;animation:move 2s linear infinite}@keyframes move{to{background-position:200% 0}}
+.stat{display:flex;gap:8px;text-align:center;margin:12px 0}.stat div{flex:1;background:rgba(255,255,255,.07);padding:9px;border-radius:14px;border:1px solid #FFD70033}
+.hero{background:linear-gradient(135deg,#0B0B0B,#1A1000);border:2px solid #FFD700;border-radius:24px;padding:18px;text-align:center}
+.badge{font-size:11px;background:#FFD70022;border:1px solid #FFD70055;padding:4px 8px;border-radius:20px}
 </style>
 </head>
 <body>
-<header><div style="display:flex;align-items:center;gap:9px"><div style="font-size:28px;line-height:1">🌍💬</div><div><div class="logo-main">UNILANG</div><div class="logo-sub">ONE WORLD • ONE LANGUAGE</div></div></div><div class="live">● LIVE</div><button onclick="logout()" style="background:#EF4444;color:white;border:0;padding:7px 12px;border-radius:20px;font-weight:900;cursor:pointer">Sortir</button></header>
+<header><div style="display:flex;align-items:center;gap:9px"><div style="font-size:28px">🌍💬</div><div><div class="logo-main">UNI<span>LANG</span></div><div class="logo-sub">ONE WORLD • ONE LANGUAGE</div></div></div><div class="live">● LIVE 2100</div><button onclick="logout()" style="background:#FF0033;color:white;border:0;padding:7px 12px;border-radius:20px;font-weight:900;cursor:pointer">Sortir</button></header>
 
-<div id="authScreen" class="auth-screen">
-<div class="auth-box">
-<div style="text-align:center;font-size:56px">🌍💬</div>
-<h1 style="text-align:center;margin:0;font-size:38px;color:#0B4F9C;letter-spacing:1px">UNILANG</h1>
-<p style="text-align:center;color:#C9A227;font-weight:800;letter-spacing:2px;font-size:11px;margin:4px 0">ONE WORLD • ONE LANGUAGE</p>
-<p style="text-align:center;color:#64748B;font-size:13px">Le monde entier se comprend.<br>Pas de barrière. Pas de traduction. <b style="color:#0B4F9C">Un humain = Un compte.</b></p>
+<div id="authScreen" class="auth-screen"><div class="auth-box">
+<div style="text-align:center;font-size:58px">🌍💬</div>
+<h1 style="text-align:center;margin:0;font-size:42px;letter-spacing:2px">UNI<span style="color:#FFD700">LANG</span></h1>
+<p style="text-align:center;color:#FFD700;font-weight:800;letter-spacing:2px;font-size:11px">ONE WORLD • ONE LANGUAGE • VISION 2100</p>
+<p style="text-align:center;color:#A5B4FC;font-size:13px">Le monde entier se comprend.<br><b style="color:#fff">Pas Facebook. Pas Google. Pas ChatGPT.</b><br><b style="color:#FFD700">NOUS SOMMES LE FUTUR.</b></p>
 <div class="gold-bar"></div>
-<div class="stat"><div><b>🌍 195</b><div class="small">Pays</div></div><div><b>🗣️ 7000+</b><div class="small">Langues</div></div><div><b>🤖 IA</b><div class="small">UNILANG AI</div></div></div>
-<div style="display:flex;gap:8px"><button onclick="authTab('ins')" style="flex:1;padding:12px;border-radius:12px;border:0;background:#0B4F9C;color:white;font-weight:900">S'INSCRIRE</button><button onclick="authTab('co')" style="flex:1;padding:12px;border-radius:12px;border:1px solid #0B4F9C;background:#fff;color:#0B4F9C;font-weight:900">SE CONNECTER</button></div>
+<div id="systemCheck" class="small" style="text-align:center;padding:8px">🔍 Vérification système UNILANG...</div>
+<div class="stat"><div><b>🌍 195</b><div class="small">Pays</div></div><div><b>🗣️ 7000+</b><div class="small">Langues</div></div><div><b>🤖 IA</b><div class="small">Traducteur</div></div></div>
+<div style="display:flex;gap:8px"><button id="btnIns" onclick="authTab('ins')" style="flex:1;padding:13px;border-radius:12px;border:0;background:linear-gradient(90deg,#FFD700,#FFAA00);color:#000;font-weight:900">S'INSCRIRE</button><button id="btnCo" onclick="authTab('co')" style="flex:1;padding:13px;border-radius:12px;border:1px solid #FFD700;background:transparent;color:#fff;font-weight:900">SE CONNECTER</button></div>
+
 <div id="formIns">
-<input id="regName" placeholder="Nom complet réel ex: Paterne GANDJI">
-<input id="regEmail" type="email" placeholder="Email réel ex: paterne@gmail.com">
-<div style="display:flex;gap:8px"><select id="regIndic" style="width:130px"><option value="+229">🇧🇯 +229</option><option value="+234">🇳🇬 +234</option><option value="+228">🇹🇬 +228</option><option value="+233">🇬🇭 +233</option><option value="+225">🇨🇮 +225</option><option value="+237">🇨🇲 +237</option><option value="+55">🇧🇷 +55</option><option value="+33">🇫🇷 +33</option><option value="+1">🇺🇸 +1</option></select><input id="regPhone" placeholder="Numéro sans 0 ex: 15600000" inputmode="numeric"></div>
-<select id="regCountry"><option>Bénin 🇧🇯</option><option>Nigeria 🇳🇬</option><option>Togo 🇹🇬</option><option>Ghana 🇬🇭</option><option>Brésil 🇧🇷</option><option>France 🇫🇷</option><option>USA 🇺🇸</option><option>Autre 🌍</option></select>
-<select id="regLang"><option>Français</option><option>English</option><option>Português</option><option>Fon</option><option>Yoruba</option></select>
-<input id="regPass" type="password" placeholder="Mot de passe (8+ , Majuscule, chiffre, symbole)" oninput="checkStrength(this.value)">
-<div class="strength"><div id="strBar"></div></div><div class="small" id="strTxt">Force du mot de passe</div>
+<input id="regName" placeholder="Nom complet réel ex: Paterne GANDJI" value="Paterne GANDJI">
+<input id="regEmail" type="email" placeholder="Email réel" value="gandjipaterne150@gmail.com">
+<label class="small">🌍 PAYS - Choisis ton pays, l'indicatif suit auto :</label>
+<select id="regCountry" onchange="syncFromCountry()"></select>
+<label class="small">📞 INDICATIF + NUMÉRO - Vérifié pour ton pays :</label>
+<div style="display:flex;gap:8px"><select id="regIndic" style="width:150px" onchange="syncFromIndic()"></select><input id="regPhone" placeholder="Numéro" inputmode="numeric" value="156234377"><input id="regPhone2" type="hidden"></div>
+<div class="small" id="phoneHint" style="color:#FFD700">Bénin : 8 chiffres, sans 0. Ex: 156234377</div>
+<select id="regLang"><option>Français</option><option>English</option><option>Português</option><option>Fon</option><option>Yoruba</option><option>Español</option><option>العربية</option></select>
+<input id="regPass" type="password" placeholder="Mot de passe ex: Paterne@2026" oninput="checkStrength(this.value)">
+<div class="strength"><div id="strBar"></div></div><div class="small" id="strTxt">Force : Mets Paterne@2026</div>
 <input id="regPass2" type="password" placeholder="Confirme ton mot de passe">
-<label style="font-size:13px"><input type="checkbox" id="regCGU" style="width:auto"> Je certifie que mes infos sont réelles. Je suis un humain.</label>
+<label style="font-size:13px"><input type="checkbox" id="regCGU" style="width:auto" checked> Je certifie que mes infos sont réelles. Je suis un humain.</label>
 <div id="regErr" class="err"></div><div id="regOk" class="ok"></div>
-<button class="btn-gold" onclick="doRegister()">🛡️ CRÉER MON PASSEPORT UNILANG</button>
-<p class="small" style="text-align:center">IA Anti-Faux : Email unique • Téléphone unique • Humain vérifié</p>
+<button class="btn-gold" onclick="doRegister()">👑 CRÉER MON PASSEPORT UNILANG</button>
 </div>
+
 <div id="formCo" style="display:none">
 <input id="logEmail" type="email" placeholder="Ton email">
 <input id="logPass" type="password" placeholder="Ton mot de passe">
 <div id="logErr" class="err"></div>
-<button class="btn" onclick="doLogin()">🚀 ENTRER DANS UNILANG</button>
+<button class="btn-blue" onclick="doLogin()">🚀 ENTRER DANS UNILANG</button>
 <button class="btn2" onclick="forgotPass()">Mot de passe oublié ?</button>
 </div>
-<p style="text-align:center;font-size:11px;color:#94A3B8">UNILANG © Vision 2100 • Fondé par Paterne GANDJI • Parakou, Bénin → Monde</p>
-</div>
-</div>
+<p style="text-align:center;font-size:11px;color:#666">UNILANG © Vision 2100 • Fondé par Paterne GANDJI • Parakou, Bénin → Monde • V24 Lancement Mondial</p>
+</div></div>
 
 <div class="wrap" id="mainApp" style="display:none">
-<div class="hero"><div style="font-size:48px">🌍💬</div><h1>UNILANG</h1><p class="small" style="color:#DBEAFE">Bienvenue. Ici, tout le monde se comprend.</p><div class="gold-bar" style="background:#FFD700"></div></div>
+<div class="hero"><div style="font-size:52px">🌍💬</div><h1 style="font-size:30px">UNI<span style="color:#FFD700">LANG</span></h1><p class="small">Bienvenue dans le futur. Ici, tout le monde se comprend.</p><div class="gold-bar"></div><div style="display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap"><span class="badge">🌍 195 Pays</span><span class="badge">🌐 Traducteur IA</span><span class="badge">💬 Chat</span><span class="badge">🛒 Marché</span><span class="badge">💰 Wallet</span></div></div>
 
-<div class="card"><div class="flex"><div class="avatar" id="myAv">?</div><div><b id="myName">...</b> <span id="verifyBadge"></span><div class="small" id="myInfo"></div><div class="small" id="myContact"></div></div></div><button class="btn2" id="btnVerify" onclick="resendVerify()" style="display:none">📧 Renvoyer email de vérification</button><div class="small" id="verifyHint"></div></div>
+<div class="card"><div class="flex"><div class="avatar" id="myAv">?</div><div style="flex:1"><b id="myName">...</b> <span id="verifyBadge"></span><div class="small" id="myInfo"></div><div class="small" id="myContact"></div><div class="small" id="myWallet" style="color:#FFD700;font-weight:900">💰 Wallet: 1000 UNICOINS • ⭐ Niveau 2100</div></div></div><button class="btn2" id="btnVerify" onclick="resendVerify()" style="display:none">📧 Renvoyer email de vérification</button><div class="small" id="verifyHint"></div></div>
 
-<div class="card" style="background:linear-gradient(135deg,#0B4F9C,#1E40AF);color:#fff"><b>🤖 UNILANG AI • CERVEAU MONDIAL</b><p class="small" style="color:#DBEAFE" id="aiStatus">Je scanne 195 pays en temps réel... Sport • Tech • Économie • Science</p><button class="btn-gold" onclick="forceAI()">⚡ GÉNÉRER UNE INFO</button></div>
+<div class="card" style="border:1px solid #FFD700"><b>🤖 UNILANG AI • TRADUCTEUR MONDIAL</b><p class="small">Écris dans ta langue, le monde lit dans la sienne. C'est ça que Facebook n'a pas.</p><textarea id="aiInput" rows="2" placeholder="Ex: Bonjour le monde, je suis du Bénin..."></textarea><select id="aiTarget"><option value="pt">→ Português 🇧🇷</option><option value="en">→ English 🇺🇸</option><option value="fr">→ Français 🇫🇷</option><option value="es">→ Español 🇪🇸</option><option value="fon">→ Fon 🇧🇯</option></select><button class="btn-gold" onclick="translateAI()">🌐 TRADUIRE ET PUBLIER AU MONDE</button><div id="aiOut" class="small" style="margin-top:8px;color:#FFD700"></div></div>
 
-<div class="tabs"><button id="tFeed" class="active" onclick="showTab('feed')">🌐 FIL</button><button id="tMembers" onclick="showTab('members')">👥 MONDE <span id="cntM">0</span></button><button id="tProfil" onclick="showTab('profil')">👤 PASSEPORT</button></div>
+<div class="tabs"><button id="tFeed" class="active" onclick="showTab('feed')">🌐 FIL</button><button id="tMembers" onclick="showTab('members')">👥 MONDE <span id="cntM">0</span></button><button id="tChat" onclick="showTab('chat')">💬 CHAT</button><button id="tMarket" onclick="showTab('market')">🛒 MARCHÉ</button><button id="tProfil" onclick="showTab('profil')">👤 PASSEPORT</button></div>
 
-<div id="pFeed"><div class="card"><textarea id="postText" rows="2" placeholder="Parle au monde... Le monde te comprend."></textarea><select id="myLangSelect" onchange="changeLang(this.value)"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="pt">🇧🇷 Português</option><option value="es">🇪🇸 Español</option><option value="ar">🇸🇦 Arabe</option></select><button class="btn" onclick="publish()">🚀 PUBLIER AU MONDE</button></div><div id="feed"></div></div>
-<div id="pMembers" style="display:none"><div id="membersList"></div></div>
-<div id="pProfil" style="display:none"><div class="card"><b>👤 MON PASSEPORT UNILANG</b><p class="small" id="profilDetail"></p><button class="btn2" onclick="logout()">Déconnexion</button></div></div>
+<div id="pFeed"><div class="card"><textarea id="postText" rows="2" placeholder="Parle au monde... Le monde te comprend."></textarea><select id="myLangSelect" onchange="changeLang(this.value)"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="pt">🇧🇷 Português</option><option value="es">🇪🇸 Español</option><option value="ar">🇸🇦 Arabe</option></select><button class="btn-gold" onclick="publish()">🚀 PUBLIER AU MONDE</button></div><div id="feed"></div></div>
+<div id="pMembers" style="display:none"><div class="card"><input id="searchMember" placeholder="🔍 Chercher un pays, un nom... Ex: Brésil" oninput="filterMembers()"><div class="small">Filtre par pays, langue, nom. Le monde entier est là.</div></div><div id="membersList"></div></div>
+<div id="pChat" style="display:none"><div class="card"><div id="chatBox" style="max-height:300px;overflow:auto"></div><div style="display:flex;gap:6px"><input id="chatInput" placeholder="Écris au monde..."><button onclick="sendChat()" style="background:#FFD700;color:#000;border:0;padding:12px 16px;border-radius:12px;font-weight:900">ENVOYER</button></div></div></div>
+<div id="pMarket" style="display:none"><div class="card"><b>🛒 MARCHÉ MONDIAL UNILANG</b><p class="small">Vends à 195 pays. Achète du monde entier. 0 frontière.</p><input id="prodName" placeholder="Nom du produit ex: Huile de palme, Tissu, Téléphone"><input id="prodPrice" placeholder="Prix ex: 5000 FCFA"><button class="btn-gold" onclick="addProduct()">🛒 PUBLIER MON PRODUIT</button></div><div id="marketList"></div></div>
+<div id="pProfil" style="display:none"><div class="card"><b>👤 MON PASSEPORT UNILANG</b><p class="small" id="profilDetail"></p><div class="card" style="background:#FFD70022;border:1px solid #FFD700"><b>💰 MON WALLET</b><p>1000 UNICOINS offerts au lancement • Gagne 100 par jour en publiant</p><button class="btn-gold" onclick="claimCoins()">🎁 RÉCLAMER 100 UNICOINS</button></div><button class="btn2" onclick="logout()">Déconnexion</button></div></div>
 </div>
 
 <script>
+const COUNTRIES=[
+{n:"Bénin 🇧🇯",c:"+229",len:8,ex:"156234377",lang:"Français"},{n:"Nigeria 🇳🇬",c:"+234",len:10,ex:"8012345678",lang:"English"},{n:"Togo 🇹🇬",c:"+228",len:8,ex:"90123456",lang:"Français"},{n:"Ghana 🇬🇭",c:"+233",len:9,ex:"201234567",lang:"English"},{n:"Côte d'Ivoire 🇨🇮",c:"+225",len:10,ex:"0712345678",lang:"Français"},{n:"Cameroun 🇨🇲",c:"+237",len:9,ex:"691234567",lang:"Français"},{n:"Sénégal 🇸🇳",c:"+221",len:9,ex:"771234567",lang:"Français"},{n:"Mali 🇲🇱",c:"+223",len:8,ex:"70123456",lang:"Français"},{n:"Burkina Faso 🇧🇫",c:"+226",len:8,ex:"70123456",lang:"Français"},{n:"Niger 🇳🇪",c:"+227",len:8,ex:"90123456",lang:"Français"},{n:"Guinée 🇬🇳",c:"+224",len:9,ex:"621234567",lang:"Français"},{n:"Congo 🇨🇬",c:"+242",len:9,ex:"061234567",lang:"Français"},{n:"Gabon 🇬🇦",c:"+241",len:8,ex:"06123456",lang:"Français"},{n:"Kenya 🇰🇪",c:"+254",len:9,ex:"712345678",lang:"English"},{n:"Afrique du Sud 🇿🇦",c:"+27",len:9,ex:"821234567",lang:"English"},{n:"Égypte 🇪🇬",c:"+20",len:10,ex:"1012345678",lang:"العربية"},{n:"Maroc 🇲🇦",c:"+212",len:9,ex:"612345678",lang:"Français"},{n:"Algérie 🇩🇿",c:"+213",len:9,ex:"551234567",lang:"Français"},{n:"Brésil 🇧🇷",c:"+55",len:11,ex:"11987654321",lang:"Português"},{n:"France 🇫🇷",c:"+33",len:9,ex:"612345678",lang:"Français"},{n:"USA 🇺🇸",c:"+1",len:10,ex:"2025550123",lang:"English"},{n:"Canada 🇨🇦",c:"+1",len:10,ex:"4165550123",lang:"English"},{n:"Mexique 🇲🇽",c:"+52",len:10,ex:"5512345678",lang:"Español"},{n:"Espagne 🇪🇸",c:"+34",len:9,ex:"612345678",lang:"Español"},{n:"Portugal 🇵🇹",c:"+351",len:9,ex:"912345678",lang:"Português"},{n:"Allemagne 🇩🇪",c:"+49",len:10,ex:"1712345678",lang:"Deutsch"},{n:"Angleterre 🇬🇧",c:"+44",len:10,ex:"7911123456",lang:"English"},{n:"Italie 🇮🇹",c:"+39",len:10,ex:"3123456789",lang:"Italiano"},{n:"Belgique 🇧🇪",c:"+32",len:9,ex:"471234567",lang:"Français"},{n:"Suisse 🇨🇭",c:"+41",len:9,ex:"781234567",lang:"Français"},{n:"Turquie 🇹🇷",c:"+90",len:10,ex:"5321234567",lang:"Türkçe"},{n:"Inde 🇮🇳",c:"+91",len:10,ex:"9812345678",lang:"Hindi"},{n:"Chine 🇨🇳",c:"+86",len:11,ex:"13812345678",lang:"中文"},{n:"Japon 🇯🇵",c:"+81",len:10,ex:"9012345678",lang:"日本語"},{n:"Corée 🇰🇷",c:"+82",len:10,ex:"1012345678",lang:"한국어"},{n:"Russie 🇷🇺",c:"+7",len:10,ex:"9123456789",lang:"Русский"},{n:"Arabie Saoudite 🇸🇦",c:"+966",len:9,ex:"501234567",lang:"العربية"},{n:"Émirats 🇦🇪",c:"+971",len:9,ex:"501234567",lang:"العربية"},{n:"Australie 🇦🇺",c:"+61",len:9,ex:"412345678",lang:"English"},{n:"Haïti 🇭🇹",c:"+509",len:8,ex:"34123456",lang:"Français"},{n:"Autre 🌍",c:"+229",len:8,ex:"156234377",lang:"Français"}];
+function buildCountrySelects(){
+let cs=document.getElementById('regCountry');cs.innerHTML=COUNTRIES.map((x,i)=>`<option value="${i}">${x.n} - ${x.c}</option>`).join('');
+let is=document.getElementById('regIndic');is.innerHTML=COUNTRIES.map((x,i)=>`<option value="${i}">${x.n} ${x.c}</option>`).join('');
+}
+buildCountrySelects();
+function syncFromCountry(){let i=document.getElementById('regCountry').value;document.getElementById('regIndic').value=i;updateHint();}
+function syncFromIndic(){let i=document.getElementById('regIndic').value;document.getElementById('regCountry').value=i;updateHint();}
+function updateHint(){let i=document.getElementById('regCountry').value;let c=COUNTRIES[i];document.getElementById('phoneHint').textContent=c.n+' : '+c.len+' chiffres, sans 0. Ex: '+c.ex+' → Numéro complet: '+c.c+c.ex;}
+updateHint();
 const firebaseConfig={apiKey:"AIzaSyCU5AX80uAchlvim5PHqzwOH3_A0PqUHGU",authDomain:"unilang-monde.firebaseapp.com",databaseURL:"https://unilang-monde-default-rtdb.firebaseio.com",projectId:"unilang-monde",storageBucket:"unilang-monde.firebasestorage.app",messagingSenderId:"255893614177",appId:"1:255893614177:web:e1c3e2bc277fab3f590420",measurementId:"G-FBP08M4J6C"};
 firebase.initializeApp(firebaseConfig);const db=firebase.database();const auth=firebase.auth();
-let me=null, myId=null, userLang=localStorage.getItem('unilang_lang')||'fr';
-function showErr(id,msg){let e=document.getElementById(id);e.style.display='block';e.textContent='⛔ '+msg;}
+let me=null,myId=null,userLang=localStorage.getItem('unilang_lang')||'fr',allMembers=[];
+function showErr(id,msg){let e=document.getElementById(id);e.style.display='block';e.textContent='⛔ '+msg;e.scrollIntoView();}
 function hideErr(id){document.getElementById(id).style.display='none';}
 function authTab(t){document.getElementById('formIns').style.display=t==='ins'?'block':'none';document.getElementById('formCo').style.display=t==='co'?'block':'none';}
-function checkStrength(p){let s=0;if(p.length>=8)s+=25;if(/[A-Z]/.test(p))s+=25;if(/[0-9]/.test(p))s+=25;if(/[^A-Za-z0-9]/.test(p))s+=25;let b=document.getElementById('strBar');b.style.width=s+'%';b.style.background=s<50?'#EF4444':s<100?'#F59E0B':'#22C55E';document.getElementById('strTxt').textContent=s<50?'Faible - Ajoute Majuscule + Chiffre + Symbole':s<100?'Moyen - Encore un peu':'Fort - Passeport sécurisé ✅';}
-function isRealName(n){return /^[A-Za-zÀ-ÿ' -]{3,40}$/.test(n) && !/(.)\1\1\1/.test(n) && !/test|aaa|xxx|1234/i.test(n);}
-function isRealEmail(e){return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(e) && !/test|fake|aaa/i.test(e);}
+function checkStrength(p){let s=0;if(p.length>=8)s+=25;if(/[A-Z]/.test(p))s+=25;if(/[0-9]/.test(p))s+=25;if(/[^A-Za-z0-9]/.test(p))s+=25;let b=document.getElementById('strBar');b.style.width=s+'%';b.style.background=s<50?'#FF0033':s<100?'#FFAA00':'#00FF88';document.getElementById('strTxt').textContent=s<50?'❌ FAIBLE':s<100?'🟡 MOYEN':'✅ FORT - Parfait';}
 function isStrongPass(p){return p.length>=8 && /[A-Z]/.test(p) && /[0-9]/.test(p) && /[^A-Za-z0-9]/.test(p);}
 function cleanPhone(indic,raw){let r=raw.replace(/\D/g,'');if(r.startsWith('0'))r=r.slice(1);return indic+r;}
 async function doRegister(){
 hideErr('regErr');
-const name=document.getElementById('regName').value.trim(), email=document.getElementById('regEmail').value.trim().toLowerCase(), indic=document.getElementById('regIndic').value, phoneRaw=document.getElementById('regPhone').value.trim(), country=document.getElementById('regCountry').value, lang=document.getElementById('regLang').value, pass=document.getElementById('regPass').value, pass2=document.getElementById('regPass2').value;
-if(!isRealName(name)) return showErr('regErr','Nom faux. Mets ton vrai nom, 3 lettres min, sans chiffres.');
-if(!isRealEmail(email)) return showErr('regErr','Email invalide. Mets un vrai email ex: nom@gmail.com');
-let phone=cleanPhone(indic,phoneRaw); if(phone.replace(/\D/g,'').length<9||phone.replace(/\D/g,'').length>15) return showErr('regErr','Numéro invalide. Vérifie ton numéro, sans espace.');
-if(!isStrongPass(pass)) return showErr('regErr','Mot de passe faible. Il faut 8 caractères + 1 MAJUSCULE + 1 chiffre + 1 symbole ex: Paterne@2026');
+let ci=document.getElementById('regCountry').value;let cc=COUNTRIES[ci];
+const name=document.getElementById('regName').value.trim(), email=document.getElementById('regEmail').value.trim().toLowerCase(), phoneRaw=document.getElementById('regPhone').value.trim(), lang=document.getElementById('regLang').value, pass=document.getElementById('regPass').value, pass2=document.getElementById('regPass2').value;
+if(name.length<3) return showErr('regErr','Nom faux. Mets ton vrai nom, 3 lettres min.');
+if(!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) return showErr('regErr','Email invalide.');
+let clean=phoneRaw.replace(/\D/g,'');if(clean.startsWith('0'))clean=clean.slice(1);
+if(clean.length!==cc.len) return showErr('regErr','❌ NUMÉRO FAUX POUR '+cc.n+' : Il faut EXACTEMENT '+cc.len+' chiffres. Ex: '+cc.ex+'. Tu as mis '+clean.length+' chiffres. Corrige.');
+let phone=cc.c+clean;
+if(!isStrongPass(pass)) return showErr('regErr','MOT DE PASSE FAIBLE ! Mets : Paterne@2026');
 if(pass!==pass2) return showErr('regErr','Les 2 mots de passe ne sont pas identiques.');
-if(!document.getElementById('regCGU').checked) return showErr('regErr','Coche la case : Je certifie que mes infos sont réelles.');
+if(!document.getElementById('regCGU').checked) return showErr('regErr','Coche Je suis un humain.');
 try{
-let snap=await db.ref('users_by_email').once('value');let byEmail=snap.val()||{};
-let keyEmail=email.replace(/[.]/g,'_'); if(byEmail[keyEmail]) return showErr('regErr','⚠️ Cet email existe déjà ! Va sur SE CONNECTER.');
-let snap2=await db.ref('users_by_phone').once('value');let byPhone=snap2.val()||{};
-let keyPhone=phone.replace(/\+/g,''); if(byPhone[keyPhone]) return showErr('regErr','⚠️ Ce numéro existe déjà ! Un numéro = Un compte.');
-let cred=await auth.createUserWithEmailAndPassword(email,pass);
-await cred.user.sendEmailVerification();
-myId=cred.user.uid;me={name,email,phone,country,lang,joined:Date.now(),verified:false,uid:myId};
-await db.ref('members/'+myId).set(me);
-await db.ref('users_by_email/'+keyEmail).set(myId);
-await db.ref('users_by_phone/'+keyPhone).set(myId);
-document.getElementById('regOk').style.display='block';document.getElementById('regOk').textContent='✅ Compte créé ! Vérifie ta boîte mail. Bienvenue dans UNILANG, '+name+' !';
-setTimeout(()=>{enterApp();},1200);
-}catch(e){
-if(e.code==='auth/email-already-in-use') showErr('regErr','Cet email existe déjà. Connecte-toi.');
-else if(e.code==='auth/weak-password') showErr('regErr','Mot de passe trop faible.');
-else if(e.code==='auth/invalid-email') showErr('regErr','Email invalide.');
-else if(e.code==='auth/configuration-not-found') showErr('regErr','⚠️ Va dans Firebase > Authentication > E-mail / Mot de passe > ACTIVER > Enregistrer, puis réessaie.');
-else showErr('regErr','Erreur: '+e.message);
-}
-}
-async function doLogin(){
-hideErr('logErr');let email=document.getElementById('logEmail').value.trim().toLowerCase(), pass=document.getElementById('logPass').value;
-if(!email||!pass) return showErr('logErr','Mets ton email + mot de passe');
-try{let cred=await auth.signInWithEmailAndPassword(email,pass);myId=cred.user.uid;enterApp();}catch(e){if(e.code==='auth/user-not-found')showErr('logErr','Aucun compte avec cet email. Inscris-toi.');else if(e.code==='auth/wrong-password')showErr('logErr','Mot de passe incorrect.');else if(e.code==='auth/invalid-credential')showErr('logErr','Email ou mot de passe incorrect.');else showErr('logErr',e.message);}
-}
-async function forgotPass(){let email=document.getElementById('logEmail').value.trim();if(!email) return alert('Mets ton email d’abord');await auth.sendPasswordResetEmail(email);alert('Email de réinitialisation envoyé à '+email);}
-async function resendVerify(){if(auth.currentUser) await auth.currentUser.sendEmailVerification();alert('Email de vérification renvoyé. Vérifie ta boîte mail + SPAM.');}
-function logout(){auth.signOut();location.reload();}
-function enterApp(){document.getElementById('authScreen').style.display='none';document.getElementById('mainApp').style.display='block';loadMe();}
-async function loadMe(){
-if(!auth.currentUser) return;
-let snap=await db.ref('members/'+auth.currentUser.uid).once('value');me=snap.val();
-if(!me){me={name:auth.currentUser.email.split('@')[0],email:auth.currentUser.email,phone:'',country:'Monde',lang:'Français'};}
-myId=auth.currentUser.uid;
-let verified=auth.currentUser.emailVerified;
-document.getElementById('myName').textContent=me.name;
-document.getElementById('myInfo').textContent=(me.country||'')+' • '+(me.lang||'');
-document.getElementById('myContact').textContent=(me.email||'')+' • '+(me.phone||'');
-document.getElementById('myAv').textContent=me.name.charAt(0).toUpperCase();
-document.getElementById('verifyBadge').innerHTML=verified?'<span class="verified">✅ VÉRIFIÉ</span>':'<span class="notver">⚠️ EMAIL NON VÉRIFIÉ</span>';
-document.getElementById('btnVerify').style.display=verified?'none':'block';
-document.getElementById('verifyHint').textContent=verified?'Ton identité est confirmée.':'Vérifie ta boîte mail pour valider ton compte.';
-document.getElementById('profilDetail').innerHTML=`<b>${me.name}</b><br>Email: ${me.email}<br>Téléphone: ${me.phone}<br>Pays: ${me.country}<br>Langue: ${me.lang}<br>Statut: ${verified?'✅ Vérifié':'⚠️ En attente'}`;
-document.getElementById('myLangSelect').value=userLang;
-}
-auth.onAuthStateChanged(u=>{if(u){enterApp();}else{document.getElementById('authScreen').style.display='block';document.getElementById('mainApp').style.display='none';}});
-const AI_NEWS=[{cat:"⚽ SPORT",text:"INCROYABLE ! Le Bénin bat le Nigeria 3-2 à la 92e minute ! Tout le stade est en feu !"},{cat:"🚀 TECH",text:"Tesla dévoile un robot qui parle 100 langues. UNILANG l'avait prédit."},{cat:"📈 ÉCONOMIE",text:"L'Afrique devient la première puissance des startups. Le monde regarde Cotonou."},{cat:"🧠 IA",text:"DeepSeek et Meta veulent acheter UNILANG. UNILANG connecte les humains, pas les machines."},{cat:"🎬 MÉDIA",text:"Le film africain le plus vu au monde : 500M vues en 24h."},{cat:"🎵 MUSIQUE",text:"Un artiste béninois N°1 mondial avec une chanson en Fon."}];
-let aiI=0;function forceAI(){let n=AI_NEWS[aiI%AI_NEWS.length];aiI++;db.ref('posts').push({text:n.text,cat:n.cat,name:"UNILANG AI 🤖",country:"Monde 🌍",time:Date.now(),likes:50,isAI:true});document.getElementById('aiStatus').textContent="Nouvelle info: "+n.cat;}
-setInterval(forceAI,30000);
-function showTab(t){document.getElementById('pFeed').style.display=t==='feed'?'block':'none';document.getElementById('pMembers').style.display=t==='members'?'block':'none';document.getElementById('pProfil').style.display=t==='profil'?'block':'none';document.getElementById('tFeed').className=t==='feed'?'active':'';document.getElementById('tMembers').className=t==='members'?'active':'';document.getElementById('tProfil').className=t==='profil'?'active':'';}
-function publish(){if(!me) return alert('Connecte-toi');let text=document.getElementById('postText').value.trim();if(!text) return;db.ref('posts').push({text,cat:"💬 HUMAIN",name:me.name,country:me.country,time:Date.now(),likes:0});document.getElementById('postText').value='';}
-function changeLang(v){userLang=v;localStorage.setItem('unilang_lang',v);}
-function speak(text){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=userLang==='fr'?'fr-FR':userLang==='en'?'en-US':userLang==='pt'?'pt-BR':userLang==='es'?'es-ES':'ar-SA';speechSynthesis.speak(u);}
-function likePost(id,cur){db.ref('posts/'+id+'/likes').set(cur+1);}
-db.ref('posts').limitToLast(60).on('value',snap=>{let d=snap.val()||{};let list=Object.entries(d).map(([id,v])=>({id,...v})).reverse();document.getElementById('feed').innerHTML=list.map(p=>`<div class="post"><div class="flex"><div class="avatar">${p.isAI?'🤖':(p.name||'?').charAt(0)}</div><div><b>${p.name||''}</b><div class="small">${p.country||''} • ${new Date(p.time).toLocaleString()}</div></div><span style="margin-left:auto;font-size:11px;background:#EEF2FF;padding:4px 8px;border-radius:20px">${p.cat||''}</span></div><p>${p.text}</p><div class="actions"><button onclick="likePost('${p.id}',${p.likes||0})">❤️ ${p.likes
+let snap=await db.ref('users_by_email').once('value');let byEmail=snap.val()||{};let keyEmail=email.replace(/[.]/g,'_'); if(byEmail[keyEmail]) return showErr('regErr','⚠️ Cet email existe déjà ! Appuie sur SE CONNECTER.');
+let snap2=await db.ref('users_by_phone').once('value');let byPhone=snap2.val()||{};let keyPhone=phone.replace(/\+/g,''); if(byPhone[keyPhone]) return showErr('regErr','⚠️ Ce numéro existe déjà ! Appuie sur SE CONNECTER.');
+let cred=await auth.createUserWithEmailAndPassword(email,pass);await cred.user.sendEmailVerification();myId=cred.user.uid;
+me={name,email,phone,country:cc.n,lang,joined:Date.now(),verified:false,uid:myId,coins:1000};
+await db.ref('members/'+myId).set(me);await db.ref('users_by_email/'+keyEmail).set(myId);await db.ref('users_by_phone/'+keyPhone).set(myId);
+document.getElementById('regOk').style.display='block';document.getElementById('re

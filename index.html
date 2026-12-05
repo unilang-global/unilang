@@ -1,15 +1,54 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101827" />
-    <meta name="description" content="UNILANG — Je parle ma langue. Le monde me comprend." />
-    <title>UNILANG — Le monde se comprend</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNILANG - Tu écris dans ta langue, le monde te comprend</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#0f172a;color:white;text-align:center}
+header{padding:30px 20px;background:#6d28d9}
+h1{font-size:42px;margin:0} p{opacity:.9}
+.box{max-width:500px;margin:20px auto;background:white;color:#111;border-radius:16px;padding:16px;text-align:left}
+select,input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ddd;font-size:16px}
+button{width:100%;padding:14px;background:#6d28d9;color:white;border:none;border-radius:10px;font-size:18px;font-weight:bold}
+.msg{padding:10px;background:#f1f5f9;border-radius:10px;margin:8px 0}
+.small{font-size:12px;opacity:.6}
+</style>
+</head>
+<body>
+<header>
+<h1>🌍 UNILANG</h1>
+<p>Tu écris dans TA langue. Le monde te comprend dans LA SIENNE.</p>
+<p><b>V1 - LANCEMENT</b></p>
+</header>
+
+<div class="box">
+<label>Ma langue</label>
+<select id="from"><option value="fr">Français</option><option value="en">English</option><option value="hi">Hindi</option><option value="zh-CN">Chinois</option><option value="es">Español</option><option value="pt">Português</option><option value="fon">Fon</option></select>
+<label>Langue de mon ami</label>
+<select id="to"><option value="en">English</option><option value="fr">Français</option><option value="hi">Hindi</option><option value="zh-CN">Chinois</option><option value="es">Español</option><option value="pt">Português</option></select>
+<input id="text" placeholder="Écris ici dans ta langue...">
+<button onclick="send()">ENVOYER → TRADUIT AUTOMATIQUEMENT</button>
+<div id="chat"></div>
+<p class="small">Démo UNILANG : pas de bouton Traduire. C'est automatique. C'est ça qui va connecter le monde.</p>
+</div>
+
+<script>
+async function send(){
+  const t=document.getElementById('text').value;
+  const from=document.getElementById('from').value;
+  const to=document.getElementById('to').value;
+  if(!t) return;
+  const chat=document.getElementById('chat');
+  chat.innerHTML+=`<div class="msg"><b>Moi (${from}):</b> ${t}</div>`;
+  document.getElementById('text').value='';
+  try{
+    const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(t)}&langpair=${from}|${to}`);
+    const d=await r.json();
+    const trad=d.responseData.translatedText;
+    chat.innerHTML+=`<div class="msg" style="background:#ddd6fe"><b>Ton ami reçoit en (${to}):</b> ${trad}</div>`;
+  }catch(e){ chat.innerHTML+=`<div class="msg">Erreur traduction, réessaie</div>`; }
+}
+</script>
+</body>
+  </html>

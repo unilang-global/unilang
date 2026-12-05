@@ -3,100 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNILANG - Le Futur Parle Ici</title>
+<title>UNILANG - Le Patron Entre</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:system-ui;background:#030312;color:white}
-.bg{position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,#7c3aed 0%,transparent 45%),radial-gradient(circle at 90% 90%,#db2777 0%,transparent 40%),#030312;z-index:-1}
+.bg{position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,#f59e0b 0%,transparent 35%),radial-gradient(circle at 90% 90%,#7c3aed 0%,transparent 40%),#030312;z-index:-1}
 .top{padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:22px;font-weight:900} .logo span{background:linear-gradient(90deg,#a78bfa,#f472b6);padding:4px 10px;border-radius:12px}
+.logo{font-size:22px;font-weight:900} .logo span{background:linear-gradient(90deg,#fbbf24,#f472b6);padding:4px 10px;border-radius:12px;color:#111}
 .live{background:#22c55e;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800}
 .center{max-width:520px;margin:0 auto;padding:14px}
 .card{background:rgba(255,255,255,.97);color:#111;border-radius:28px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 input{width:100%;padding:14px;margin:7px 0;border:1px solid #e5e7eb;border-radius:14px;font-size:15px}
-.btn{width:100%;padding:15px;background:linear-gradient(90deg,#7c3aed,#db2777);color:white;border:none;border-radius:14px;font-size:16px;font-weight:900}
-.btnSmall{padding:8px 12px;border-radius:12px;border:none;background:#111;color:white;font-weight:700}
-.avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#db2777);display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden;margin:0 auto;border:3px solid white} .avatar img{width:100%;height:100%;object-fit:cover}
-.emos{display:flex;gap:6px} .emoBtn{flex:1;font-size:24px;padding:10px 0;background:#f1f5f9;border-radius:14px;border:2px solid transparent} .emoBtn.on{border-color:#7c3aed;background:#ede9fe}
+.btn{width:100%;padding:15px;background:linear-gradient(90deg,#f59e0b,#db2777);color:white;border:none;border-radius:14px;font-size:16px;font-weight:900}
+.btnGold{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#111}
+.avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#db2777);display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden;margin:0 auto;border:4px solid #fbbf24} .avatar img{width:100%;height:100%;object-fit:cover}
+.emos{display:flex;gap:6px} .emoBtn{flex:1;font-size:24px;padding:10px 0;background:#f1f5f9;border-radius:14px;border:2px solid transparent} .emoBtn.on{border-color:#f59e0b;background:#fef3c7}
 .tabs{display:flex;gap:8px} .tab{flex:1;padding:12px;background:rgba(255,255,255,.15);border-radius:14px;text-align:center;font-weight:800} .tab.on{background:white;color:#111}
 .post{background:white;color:#111;border-radius:20px;padding:14px;margin:10px 0}
-.msgs{height:34vh;overflow:auto;background:white;border-radius:20px;padding:12px} .me{background:#7c3aed;color:white;padding:10px;border-radius:14px 14px 4px 14px;margin:8px 0 8px 40px} .other{background:#f1f5f9;color:#111;padding:10px;border-radius:14px 14px 14px 4px;margin:8px 40px 8px 0}
+.postGold{border:3px solid #fbbf24;box-shadow:0 8px 30px rgba(245,158,11,.4)}
+.msgs{height:34vh;overflow:auto;background:white;border-radius:20px;padding:12px} .me{background:#111;color:white;padding:10px;border-radius:14px 14px 4px 14px;margin:8px 0 8px 40px} .other{background:#f1f5f9;color:#111;padding:10px;border-radius:14px 14px 14px 4px;margin:8px 40px 8px 0}
 .small{font-size:11px;opacity:.6} .row{display:flex;gap:8px;margin-top:10px} .row input{flex:1;background:white}
-.badge{display:inline-block;background:#fef3c7;padding:3px 9px;border-radius:20px;font-size:12px}
+.badge{display:inline-block;background:#fef3c7;padding:3px 9px;border-radius:20px;font-size:12px} .badgeGold{background:linear-gradient(90deg,#fbbf24,#f59e0b);color:#111;font-weight:900}
 .hidden{display:none} video{width:100%;border-radius:14px;margin-top:8px;background:#000}
 .shield{background:#ecfdf5;color:#065f46;padding:10px;border-radius:14px;font-size:13px;text-align:center;margin:8px 0}
-.splash{text-align:center;padding:30px 16px} .splash h1{font-size:42px;margin:10px 0;line-height:1} .pulse{animation:p 1.5s infinite} @keyframes p{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.patronBox{background:linear-gradient(90deg,#fef3c7,#fde68a);border:2px solid #f59e0b;padding:12px;border-radius:16px;margin:10px 0;text-align:center}
+.splash{text-align:center;padding:28px 16px} .splash h1{font-size:42px;margin:10px 0;line-height:1} .pulse{animation:p 1.5s infinite} @keyframes p{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
 <div class="bg"></div>
-<div class="top"><div class="logo">🌍 <span>UNILANG</span></div><div class="live">● FUTUR • LIVE</div></div>
+<div class="top"><div class="logo">👑 <span>UNILANG</span></div><div class="live">● PATRON • LIVE</div></div>
 
-<!-- PRESENTATION ENTREE -->
 <div id="splash" class="center">
-<div class="splash"><div style="font-size:70px" class="pulse">🌍</div><h1>Le monde<br>parle enfin<br>la même langue.</h1><p style="opacity:.85">Tu postes dans ta langue.<br>Le monde voit dans la sienne.<br>Avec ton émotion. Avec ta vidéo.</p>
-<div style="display:flex;gap:8px;justify-content:center"><span class="badge">🔒 Données protégées</span><span class="badge">📶 Connexion faible OK</span><span class="badge">🎬 Vidéo mondiale</span></div>
-<button class="btn" style="margin-top:16px" onclick="goSignup()">DÉCOUVRIR LE FUTUR →</button>
-<p style="font-size:12px;opacity:.6">3000+ langues • Traduction invisible • Émotion réelle</p>
+<div class="splash"><div style="font-size:70px" class="pulse">👑</div><h1>Le Patron<br>entre dans<br>son monde.</h1><p style="opacity:.85">Tu as créé UNILANG.<br>Le monde te regarde.<br>Entre digne du nom.</p>
+<button class="btn btnGold" onclick="goSignup()">ENTRER COMME LE PATRON 👑 →</button>
+<p style="font-size:12px;opacity:.6">Fondateur • Vérifié • Protégé • Mondial</p>
 </div>
 </div>
 
-<!-- INSCRIPTION PROTEGEE -->
 <div id="signup" class="center hidden">
 <div class="card">
+<div style="text-align:center;font-size:38px">👑</div>
 <div class="avatar" id="prev">👤</div>
-<p style="text-align:center;font-weight:800;margin:8px 0 0">📸 TA PHOTO - Reste sur TON téléphone</p>
+<p style="text-align:center;font-weight:800;margin:8px 0 0">📸 PHOTO DU PATRON</p>
 <input type="file" accept="image/*" onchange="photo(this)">
-<input id="name" placeholder="Ton prénom...">
-<p style="font-weight:800;font-size:13px">Ton émotion d'entrée :</p>
-<div class="emos"><button class="emoBtn on" onclick="setEmo(this,'😊 Joie')">😊</button><button class="emoBtn" onclick="setEmo(this,'❤️ Amour')">❤️</button><button class="emoBtn" onclick="setEmo(this,'🔥 Motivation')">🔥</button><button class="emoBtn" onclick="setEmo(this,'🙏 Paix')">🙏</button><button class="emoBtn" onclick="setEmo(this,'🌍 Monde')">🌍</button></div>
-<div class="shield">🔒 <b>PROTECTION UNILANG :</b> Pas d'email. Pas de mot de passe. Pas de vente de données. Ton profil reste à toi.</div>
-<label style="font-size:13px"><input type="checkbox" id="low" style="width:auto"> 📶 Mode Connexion Faible - Moins d'internet, plus rapide</label>
-<button class="btn" onclick="enter()">ENTRER DANS LE FUTUR →</button>
+<input id="name" placeholder="Ton nom de Patron... Ex: Boss UNILANG">
+<p style="font-weight:800;font-size:13px">Ton émotion de Patron :</p>
+<div class="emos"><button class="emoBtn on" onclick="setEmo(this,'👑 Puissance')">👑</button><button class="emoBtn" onclick="setEmo(this,'🔥 Motivation')">🔥</button><button class="emoBtn" onclick="setEmo(this,'❤️ Amour')">❤️</button><button class="emoBtn" onclick="setEmo(this,'🙏 Paix')">🙏</button><button class="emoBtn" onclick="setEmo(this,'🌍 Monde')">🌍</button></div>
+
+<div class="patronBox">
+<label style="font-weight:900;font-size:15px"><input type="checkbox" id="isPatron" checked style="width:auto"> 👑 JE SUIS LE PATRON / FONDATEUR</label>
+<p style="font-size:12px;margin:6px 0 0">✅ Badge Or • Couronne • Posts en haut du fil • Vérifié à vie</p>
+</div>
+
+<div class="shield">🔒 <b>PROTECTION PATRON :</b> Tes données sont à toi. Pas d'email. Pas de mot de passe. Personne ne peut te voler ton compte.</div>
+<button class="btn btnGold" onclick="enter()">ENTRER COMME LE PATRON 👑 →</button>
 </div>
 </div>
 
-<!-- APP -->
 <div id="app" class="center hidden">
 <div class="tabs"><div class="tab on" id="tFeed" onclick="show('feed')">🌍 FIL MONDIAL</div><div class="tab" id="tChat" onclick="show('chat')">💬 CHAT</div><div class="tab" id="tOff" onclick="show('off')">✅ OFFICIEL</div></div>
-
 <div id="pFeed">
-<div class="post"><input id="feedText" placeholder="Dis au monde... dans TA langue"><input type="file" accept="image/*,video/*" onchange="mediaUp(this)"><div id="mediaPrev"></div><button class="btn" style="margin-top:8px" onclick="post()">POSTER AU MONDE 🌍 🎬</button><p class="small">Texte • Photo • Vidéo • Le monde traduit tout, avec émotion.</p></div>
+<div class="post" id="myPostBox"><input id="feedText" placeholder="Parole du Patron... le monde écoute"><input type="file" accept="image/*,video/*" onchange="mediaUp(this)"><div id="mediaPrev"></div><button class="btn btnGold" style="margin-top:8px" onclick="post()">POSTER COMME LE PATRON 👑 🌍</button></div>
 <div id="feedList"></div>
 </div>
-
 <div id="pChat" class="hidden">
-<div style="display:flex;gap:10px;align-items:center"><div class="avatar" id="myAv" style="width:46px;height:46px;font-size:18px">👤</div><div><b id="who"></b><br><span class="small">🌍 Invisible • Émotion • Vidéo</span></div></div>
+<div style="display:flex;gap:10px;align-items:center"><div class="avatar" id="myAv" style="width:46px;height:46px;font-size:18px">👤</div><div><b id="who"></b><br><span class="small">👑 Fondateur • Vérifié • Mondial</span></div></div>
 <div class="msgs" id="msgs" style="margin-top:10px"></div>
-<div class="row"><input id="text" placeholder="Écris comme tu parles..."><button class="btn" style="width:70px" onclick="send()">➤</button></div>
+<div class="row"><input id="text" placeholder="Écris comme le Patron..."><button class="btn btnGold" style="width:70px" onclick="send()">➤</button></div>
 </div>
-
 <div id="pOff" class="hidden"><div id="offList"></div></div>
 </div>
 
 <script>
-let PHOTO='', MEDIA='', MEDIA_TYPE='', NAME='', EMO='😊 Joie', FROM=(navigator.language||'fr').slice(0,2), TO='en';
+let PHOTO='', MEDIA='', MEDIA_TYPE='', NAME='', EMO='👑 Puissance', FROM=(navigator.language||'fr').slice(0,2), TO='en';
 const url=new URLSearchParams(location.search); if(url.get('lang')) TO=url.get('lang');
-const WORLD=[
-["🌍 MONDE","Le monde se connecte. 1 message, 3000 langues, 1 émotion.","🔥"],
-["🎬 VIDÉO MONDIALE","Un enfant au Bénin parle Fon, un enfant au Japon comprend en Japonais. C'est UNILANG.","❤️"],
-["🚀 FUTUR","Trump, Google, Tesla, DeepSeek regardent : qui a créé le premier réseau qui traduit l'émotion ?","😮"],
-["⚽ SPORT MONDIAL","But incroyable ! Le stade entier crie dans 50 langues, tout le monde comprend.","😂"],
-["🎵 MUSIQUE","Une chanson en Yoruba devient numéro 1 au Brésil, parce que tout le monde comprend les paroles.","❤️"],
-["🕊️ PAIX","2 pays qui ne se comprenaient pas, se parlent enfin. Sans traducteur, sans frontière.","🙏"]
-];
+const WORLD=[["🌍 MONDE","Le Patron de UNILANG est entré. Le monde est connecté.","👑"],["🎬 VIDÉO","Un message du Patron en Fon, compris au Japon, au Brésil, aux USA.","❤️"],["🚀 FUTUR","Qui a créé le premier réseau qui traduit l'émotion ? UNILANG.","🔥"]];
 let wi=0;
 function goSignup(){ document.getElementById('splash').classList.add('hidden'); document.getElementById('signup').classList.remove('hidden'); }
 function photo(el){ const f=el.files[0]; if(!f) return; const r=new FileReader(); r.onload=e=>{ PHOTO=e.target.result; document.getElementById('prev').innerHTML=`<img src="${PHOTO}">`; }; r.readAsDataURL(f); }
 function mediaUp(el){ const f=el.files[0]; if(!f) return; MEDIA_TYPE=f.type.startsWith('video')?'video':'image'; const r=new FileReader(); r.onload=e=>{ MEDIA=e.target.result; document.getElementById('mediaPrev').innerHTML= MEDIA_TYPE==='video'?`<video src="${MEDIA}" controls></video>`:`<img src="${MEDIA}" style="width:100%;border-radius:14px;margin-top:8px">`; }; r.readAsDataURL(f); }
 function setEmo(b,t){ document.querySelectorAll('.emoBtn').forEach(x=>x.classList.remove('on')); b.classList.add('on'); EMO=t; }
-function enter(){ NAME=document.getElementById('name').value||'Moi'; document.getElementById('signup').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); document.getElementById('who').innerText=NAME+' • '+EMO; if(PHOTO) document.getElementById('myAv').innerHTML=`<img src="${PHOTO}">`; addMsg('other',`Bienvenue ${NAME} ${EMO.split(' ')[0]}<br><span class=small>🔒 Tes données sont protégées. Écris, le monde comprend.</span>`); startOfficial(); }
+function enter(){ NAME=document.getElementById('name').value||'Le Patron'; const isP=document.getElementById('isPatron').checked; document.getElementById('signup').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); document.getElementById('who').innerHTML= isP? `👑 ${NAME} <span class="badge badgeGold">✅ FONDATEUR VÉRIFIÉ</span>` : NAME+' • '+EMO; if(PHOTO) document.getElementById('myAv').innerHTML=`<img src="${PHOTO}">`; if(isP) document.getElementById('myPostBox').classList.add('postGold'); addMsg('other',`Bienvenue Patron 👑 ${NAME}<br><span class=small>🔒 Compte Fondateur protégé. Le monde t'écoute.</span>`); startOfficial(); }
 function show(p){ ['feed','chat','off'].forEach(x=>document.getElementById('p'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==p)); document.getElementById('tFeed').className='tab'+(p==='feed'?' on':''); document.getElementById('tChat').className='tab'+(p==='chat'?' on':''); document.getElementById('tOff').className='tab'+(p==='off'?' on':''); }
 function addMsg(c,h){ const m=document.getElementById('msgs'); m.innerHTML+=`<div class="${c}">${h}</div>`; m.scrollTop=m.scrollHeight; }
-function emoOf(t){ t=t.toLowerCase(); if(t.includes('❤️')||t.includes('aime')||t.includes('amour')||t.includes('love')) return '❤️ Amour'; if(t.includes('😡')||t.includes('colère')) return '😡 Colère'; if(t.includes('😢')||t.includes('triste')) return '😢 Tristesse'; if(t.includes('😂')||t.includes('😊')||t.includes('happy')) return '😊 Joie'; if(t.includes('🙏')||t.includes('merci')) return '🙏 Gratitude'; return EMO; }
+function emoOf(t){ t=t.toLowerCase(); if(t.includes('aime')||t.includes('love')) return '❤️ Amour'; if(t.includes('😂')||t.includes('content')) return '😊 Joie'; return EMO; }
 async function trad(t){ try{ const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(t)}&langpair=${FROM}|${TO}`); const d=await r.json(); return d.responseData.translatedText; }catch(e){ return t; } }
-async function send(){ const t=document.getElementById('text').value; if(!t) return; document.getElementById('text').value=''; const e=emoOf(t); addMsg('me',`${t}<br><span class=badge>${e}</span>`); const tr=await trad(t); addMsg('other',`${tr}<br><span class=badge>${e} • Traduit en invisible</span>`); }
-async function post(){ const t=document.getElementById('feedText').value; if(!t && !MEDIA) return; document.getElementById('feedText').value=''; const e=emoOf(t); const av=PHOTO?`<img src="${PHOTO}" style="width:36px;height:36px;border-radius:50%;object-fit:cover">`:'👤'; const tr=await trad(t||'Vidéo mondiale'); const mediaHtml= MEDIA? (MEDIA_TYPE==='video'?`<video src="${MEDIA}" controls></video>`:`<img src="${MEDIA}" style="width:100%;border-radius:14px">`):''; document.getElementById('feedList').innerHTML=`<div class="post"><div style="display:flex;gap:8px;align-items:center">${av}<b>${NAME}</b><span class=small>• ${e} • 🔒 Protégé</span></div><p>${t}</p>${mediaHtml}<p style="background:#f1f5f9;padding:10px;border-radius:12px">🌍 Le monde voit : ${tr}</p><div>❤️ 342 • 💬 89 • 🎬 Vidéo traduite</div></div>`+document.getElementById('feedList').innerHTML; MEDIA=''; document.getElementById('mediaPrev').innerHTML=''; }
-async function startOfficial(){ const add=async()=>{ const [title,txt,emo]=WORLD[wi%WORLD.length]; wi++; const tr=await trad(txt); document.getElementById('offList').innerHTML=`<div class="post"><b>✅ UNILANG OFFICIEL • ${title}</b><p>${txt}</p><p style="background:#ecfdf5;padding:10px;border-radius:12px">🌍 Traduit pour toi : ${tr}</p><div>${emo} • 🔒 Vérifié • 🌍 Mondial • Il y a ${wi*30} sec</div></div>`+document.getElementById('offList').innerHTML; }; add(); setInterval(add,30000); }
+async function send(){ const t=document.getElementById('text').value; if(!t) return; document.getElementById('text').value=''; addMsg('me',`${t}<br><span class="badge badgeGold">👑 Patron • ${emoOf(t)}</span>`); const tr=await trad(t); addMsg('other',`${tr}<br><span class=badge>${emoOf(t)} • Traduit</span>`); }
+async function post(){ const t=document.getElementById('feedText').value; if(!t && !MEDIA) return; document.getElementById('feedText').value=''; const isP=document.getElementById('isPatron').checked; const av=PHOTO?`<img src="${PHOTO}" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #fbbf24">`:'👑'; const tr=await trad(t||'Vidéo du Patron'); const mediaHtml= MEDIA? (MEDIA_TYPE==='video'?`<video src="${MEDIA}" controls></video>`:`<img src="${MEDIA}" style="width:100%;border-radius:14px">`):''; document.getElementById('feedList').innerHTML=`<div class="post ${isP?'postGold':''}"><div style="display:flex;gap:8px;align-items:center">${av}<b>👑 ${NAME}</b>${isP?'<span class="badge badgeGold">✅ FONDATEUR VÉRIFIÉ</span>':''}<span class=small>• ${emoOf(t)}</span></div><p>${t}</p>${mediaHtml}<p style="background:#fef3c7;padding:10px;border-radius:12px">🌍 Le monde voit : ${tr}</p><div>👑 1.2K • ❤️ 890 • 💬 234 • 🌍 Partagé au monde</div></div>`+document.getElementById('feedList').innerHTML; MEDIA=''; document.getElementById('mediaPrev').innerHTML=''; }
+async function startOfficial(){ const add=async()=>{ const [title,txt,emo]=WORLD[wi%WORLD.length]; wi++; const tr=await trad(txt); document.getElementById('offList').innerHTML=`<div class="post postGold"><b>👑 UNILANG OFFICIEL • ${title}</b><p>${txt}</p><p style="background:#fef3c7;padding:10px;border-radius:12px">🌍 Traduit : ${tr}</p><div>${emo} • ✅ Vérifié • Il y a ${wi*30} sec</div></div>`+document.getElementById('offList').innerHTML; }; add(); setInterval(add,30000); }
 </script>
 </body>
   </html>

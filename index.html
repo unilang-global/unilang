@@ -3,52 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNILANG - Tu écris dans ta langue, le monde te comprend</title>
+<title>UNILANG - Le monde entier se parle</title>
 <style>
-body{font-family:sans-serif;margin:0;background:#0f172a;color:white;text-align:center}
-header{padding:30px 20px;background:#6d28d9}
-h1{font-size:42px;margin:0} p{opacity:.9}
-.box{max-width:500px;margin:20px auto;background:white;color:#111;border-radius:16px;padding:16px;text-align:left}
-select,input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ddd;font-size:16px}
-button{width:100%;padding:14px;background:#6d28d9;color:white;border:none;border-radius:10px;font-size:18px;font-weight:bold}
-.msg{padding:10px;background:#f1f5f9;border-radius:10px;margin:8px 0}
-.small{font-size:12px;opacity:.6}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui;background:#0b0f1e;color:white}
+.top{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;background:#6d28d9}
+.logo{font-size:22px;font-weight:900} .pill{background:white;color:#6d28d9;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800}
+.hero{text-align:center;padding:24px 16px 6px} .hero h1{font-size:34px;margin:0;line-height:1.1} .hero p{opacity:.85}
+.card{max-width:500px;margin:14px auto;background:white;color:#111;border-radius:24px;padding:18px}
+input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #e5e7eb;border-radius:14px;font-size:16px}
+.btn{width:100%;padding:15px;background:#6d28d9;color:white;border:none;border-radius:14px;font-size:17px;font-weight:800}
+.btn2{background:#111}
+.chat{display:none;max-width:520px;margin:0 auto;padding:0 12px 20px}
+.msgs{height:52vh;overflow:auto;background:white;border-radius:20px;padding:12px}
+.me{background:#6d28d9;color:white;padding:10px 12px;border-radius:16px 16px 4px 16px;margin:8px 0 8px 40px}
+.other{background:#f1f5f9;color:#111;padding:10px 12px;border-radius:16px 16px 16px 4px;margin:8px 40px 8px 0}
+.small{font-size:11px;opacity:.6} .row{display:flex;gap:8px;margin-top:10px} .row input{flex:1}
+.share{background:#fef3c7;color:#92400e;padding:12px;border-radius:14px;text-align:center;font-size:13px;margin:12px 0}
+.flags{text-align:center;font-size:22px;line-height:1.6}
 </style>
 </head>
 <body>
-<header>
-<h1>🌍 UNILANG</h1>
-<p>Tu écris dans TA langue. Le monde te comprend dans LA SIENNE.</p>
-<p><b>V1 - LANCEMENT</b></p>
-</header>
+<div class="top"><div class="logo">🌍 UNILANG</div><div class="pill">V2 • MONDE ENTIER</div></div>
 
-<div class="box">
-<label>Ma langue</label>
-<select id="from"><option value="fr">Français</option><option value="en">English</option><option value="hi">Hindi</option><option value="zh-CN">Chinois</option><option value="es">Español</option><option value="pt">Português</option><option value="fon">Fon</option></select>
-<label>Langue de mon ami</label>
-<select id="to"><option value="en">English</option><option value="fr">Français</option><option value="hi">Hindi</option><option value="zh-CN">Chinois</option><option value="es">Español</option><option value="pt">Português</option></select>
-<input id="text" placeholder="Écris ici dans ta langue...">
-<button onclick="send()">ENVOYER → TRADUIT AUTOMATIQUEMENT</button>
-<div id="chat"></div>
-<p class="small">Démo UNILANG : pas de bouton Traduire. C'est automatique. C'est ça qui va connecter le monde.</p>
+<div id="signup">
+<div class="hero"><h1>Toutes les langues.<br>Un seul monde.</h1><p>Pas d'email. Pas de pays. Ton prénom, ta langue, tu es dedans.</p><div class="flags">🌍 🇧🇯 🇳🇬 🇮🇳 🇨🇳 🇺🇸 🇫🇷 🇧🇷 🇷🇺 🇸🇦 🇯🇵 🇰🇷 🇩🇪 🇪🇸 🇮🇹</div></div>
+<div class="card">
+<input id="name" placeholder="Ton prénom... ex: Junior">
+<label style="font-size:13px;font-weight:700">Ma langue - détectée auto, tu peux changer</label>
+<select id="from"></select>
+<label style="font-size:13px;font-weight:700">Je veux parler à quelqu'un qui parle :</label>
+<select id="to"></select>
+<button class="btn" onclick="enter()">ENTRER DANS UNILANG →</button>
+<p style="text-align:center;font-size:12px;opacity:.6">+100 langues. Si ta langue n'est pas là, dis-le nous, on l'ajoute.</p>
+</div>
+</div>
+
+<div id="chat" class="chat">
+<div class="share">🔗 <b>Partage à un ami dans le monde :</b><br><span id="link"></span></div>
+<div style="display:flex;justify-content:space-between;padding:6px 4px"><b id="who"></b><span id="langs"></span></div>
+<div class="msgs" id="msgs"></div>
+<div class="row"><input id="text" placeholder="Écris dans TA langue..."><button class="btn btn2" style="width:90px" onclick="send()">➤</button></div>
 </div>
 
 <script>
+const LANGS=[
+["fr","🇫🇷 Français"],["en","🇺🇸 English"],["es","🇪🇸 Español"],["pt","🇧🇷 Português"],["de","🇩🇪 Deutsch"],["it","🇮🇹 Italiano"],["nl","🇳🇱 Nederlands"],["ru","🇷🇺 Русский"],["uk","🇺🇦 Українська"],["pl","🇵🇱 Polski"],["tr","🇹🇷 Türkçe"],["ar","🇸🇦 Arabe"],["fa","🇮🇷 Persan"],["he","🇮🇱 Hébreu"],["hi","🇮🇳 Hindi"],["bn","🇧🇩 Bengali"],["ur","🇵🇰 Urdu"],["pa","🇮🇳 Punjabi"],["ta","🇮🇳 Tamil"],["te","🇮🇳 Telugu"],["ml","🇮🇳 Malayalam"],["kn","🇮🇳 Kannada"],["mr","🇮🇳 Marathi"],["gu","🇮🇳 Gujarati"],["zh-CN","🇨🇳 Chinois"],["ja","🇯🇵 Japonais"],["ko","🇰🇷 Coréen"],["vi","🇻🇳 Vietnamien"],["th","🇹🇭 Thaï"],["id","🇮🇩 Indonésien"],["ms","🇲🇾 Malais"],["fil","🇵🇭 Filipino"],["sw","🇹🇿 Swahili"],["yo","🇳🇬 Yoruba"],["ig","🇳🇬 Igbo"],["ha","🇳🇬 Hausa"],["am","🇪🇹 Amharique"],["so","🇸🇴 Somali"],["zu","🇿🇦 Zulu"],["xh","🇿🇦 Xhosa"],["af","🇿🇦 Afrikaans"],["fon","🇧🇯 Fon"],["ewe","🇹🇬 Ewe"],["wolof","🇸🇳 Wolof"],["bambara","🇲🇱 Bambara"],["twi","🇬🇭 Twi"],["kiny","🇷🇼 Kinyarwanda"],["lug","🇺🇬 Luganda"],["orm","🇪🇹 Oromo"],["ti","🇪🇷 Tigrinya"],["ne","🇳🇵 Népalais"],["si","🇱🇰 Cinghalais"],["my","🇲🇲 Birman"],["km","🇰🇭 Khmer"],["lo","🇱🇦 Lao"],["mn","🇲🇳 Mongol"],["ka","🇬🇪 Géorgien"],["hy","🇦🇲 Arménien"],["az","🇦🇿 Azéri"],["kk","🇰🇿 Kazakh"],["uz","🇺🇿 Ouzbek"],["ky","🇰🇬 Kirghize"],["tg","🇹🇯 Tadjik"],["ps","🇦🇫 Pashto"],["ku","🇮🇶 Kurde"],["ro","🇷🇴 Roumain"],["hu","🇭🇺 Hongrois"],["cs","🇨🇿 Tchèque"],["sk","🇸🇰 Slovaque"],["hr","🇭🇷 Croate"],["sr","🇷🇸 Serbe"],["bg","🇧🇬 Bulgare"],["el","🇬🇷 Grec"],["fi","🇫🇮 Finnois"],["sv","🇸🇪 Suédois"],["no","🇳🇴 Norvégien"],["da","🇩🇰 Danois"],["ga","🇮🇪 Irlandais"],["cy","🏴󐁧󐁢󐁷󐁬󐁳󐁿 Gallois"],["eu","🇪🇸 Basque"],["ca","🇪🇸 Catalan"],["gl","🇪🇸 Galicien"],["la","🏛️ Latin"],["eo","🌍 Espéranto"],["ht","🇭🇹 Créole Haïtien"],["haw","🌺 Hawaïen"],["mi","🇳🇿 Maori"],["sm","🇼🇸 Samoan"],["ceb","🇵🇭 Cebuano"],["jv","🇮🇩 Javanais"],["su","🇮🇩 Soundanais"],["hmn","🌍 Hmong"],["yi","✡️ Yiddish"],["is","🇮🇸 Islandais"],["mt","🇲🇹 Maltais"],["lb","🇱🇺 Luxembourgeois"],["mk","🇲🇰 Macédonien"],["sq","🇦🇱 Albanais"],["bs","🇧🇦 Bosniaque"],["sl","🇸🇮 Slovène"],["et","🇪🇪 Estonien"],["lv","🇱🇻 Letton"],["lt","🇱🇹 Lituanien"]
+];
+const fromSel=document.getElementById('from'), toSel=document.getElementById('to');
+LANGS.forEach(([code,label])=>{
+  const o1=document.createElement('option'); o1.value=code; o1.textContent=label; fromSel.appendChild(o1);
+  const o2=document.createElement('option'); o2.value=code; o2.textContent=label; toSel.appendChild(o2);
+});
+const nav=(navigator.language||'fr').slice(0,2);
+fromSel.value=LANGS.some(l=>l[0]===nav)?nav:'fr'; toSel.value='en';
+let NAME='',FROM='fr',TO='en';
+function enter(){
+  NAME=document.getElementById('name').value||'Moi'; FROM=fromSel.value; TO=toSel.value;
+  document.getElementById('signup').style.display='none'; document.getElementById('chat').style.display='block';
+  document.getElementById('who').innerText='👋 Salut '+NAME;
+  document.getElementById('langs').innerText=FROM+' → '+TO;
+  document.getElementById('link').innerText=location.href+'?lang='+TO;
+  addMsg('other','Bienvenue '+NAME+' 🌍<br><span class=small>Toutes les langues sont dedans. Écris dans ta langue.</span>');
+}
+function addMsg(c,h){ const m=document.getElementById('msgs'); m.innerHTML+=`<div class="${c}">${h}</div>`; m.scrollTop=m.scrollHeight; }
 async function send(){
-  const t=document.getElementById('text').value;
-  const from=document.getElementById('from').value;
-  const to=document.getElementById('to').value;
-  if(!t) return;
-  const chat=document.getElementById('chat');
-  chat.innerHTML+=`<div class="msg"><b>Moi (${from}):</b> ${t}</div>`;
-  document.getElementById('text').value='';
-  try{
-    const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(t)}&langpair=${from}|${to}`);
-    const d=await r.json();
-    const trad=d.responseData.translatedText;
-    chat.innerHTML+=`<div class="msg" style="background:#ddd6fe"><b>Ton ami reçoit en (${to}):</b> ${trad}</div>`;
-  }catch(e){ chat.innerHTML+=`<div class="msg">Erreur traduction, réessaie</div>`; }
+  const t=document.getElementById('text').value; if(!t) return; document.getElementById('text').value='';
+  addMsg('me',`${t}<br><span class=small>Moi • ${FROM}</span>`);
+  try{ const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(t)}&langpair=${FROM}|${TO}`); const d=await r.json(); addMsg('other',`${d.responseData.translatedText}<br><span class=small>Traduit auto • ${TO}</span>`); }
+  catch(e){ addMsg('other','Langue pas encore supportée par le traducteur, on l’ajoute.'); }
 }
 </script>
 </body>
-  </html>
+                   </html>

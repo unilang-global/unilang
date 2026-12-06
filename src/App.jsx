@@ -1,71 +1,143 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+
+// VRAI DICTIONNAIRE FON - Parakou - Construit par toi, pas par une API qui ne connaît pas le Fon
+const FON = {
+  "bonjour": "A do wè",
+  "comment tu vas": "A do wè, a fɔn a ?",
+  "je suis un prince": "Un nyi axɔsuvi",
+  "je t'aime": "Un yiwǎn we",
+  "merci": "Awanu",
+  "au revoir": "E na yi",
+  "tu parles": "A do",
+  "le monde comprend": "Gbɛtɔ bi mɔ",
+  "paix": "Fifa",
+  "famille": "Xwédo",
+};
 
 const LANGUES = [
+  { code: "fon", nom: "Fon" },
   { code: "fr", nom: "Français" },
   { code: "en", nom: "English" },
+  { code: "yo", nom: "Yoruba" },
   { code: "es", nom: "Español" },
   { code: "pt", nom: "Português" },
-  { code: "ar", nom: "Arabe" },
-  { code: "yo", nom: "Yoruba" },
-  { code: "sw", nom: "Swahili" },
-  { code: "zh-CN", nom: "Chinois" },
 ];
 
 export default function App() {
-  const [texte, setTexte] = useState("Je suis un prince");
-  const [de, setDe] = useState("fr");
-  const [vers, setVers] = useState("en");
-  const [resultat, setResultat] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [charge, setCharge] = useState(true);
+  const [texteHaut, setTexteHaut] = useState("");
+  const [texteBas, setTexteBas] = useState("");
+  const [langueHaut, setLangueHaut] = useState("fon");
+  const [langueBas, setLangueBas] = useState("fr");
+  const [tradHaut, setTradHaut] = useState("");
+  const [tradBas, setTradBas] = useState("");
 
-  useEffect(() => { setTimeout(() => setCharge(false), 700); }, []);
-
-  async function traduire() {
-    if (de === vers) { setResultat("Choisis 2 langues différentes."); return; }
-    if (!texte.trim()) return;
-    setLoading(true); setResultat("");
+  // TRADUCTION UNILANG - Si c'est du Fon, on utilise TON dictionnaire. Si c'est une autre langue, on utilise internet.
+  async function traduireHaut() {
+    if (!texteHaut.trim()) return;
+    const bas = texteHaut.toLowerCase().trim();
+    if (langueHaut === "fon" && FON[bas]) {
+      setTradHaut(FON[bas] === bas ? "" : FON[bas]);
+      // Si tu écris en Français vers Fon, on cherche l'inverse
+      return;
+    }
+    if (langueBas === "fon") {
+      // Français -> Fon : on cherche dans le dictionnaire
+      const trouve = Object.keys(FON).find(k => k === bas);
+      if (trouve) { setTradHaut(FON[trouve]); return; }
+      // On cherche aussi l'inverse
+      const inv = Object.entries(FON).find(([fr, fon]) => fr === bas);
+      if (inv) { setTradHaut(inv[1]); return; }
+    }
+    // Autres langues : internet, en direct
     try {
-      const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(texte)}&langpair=${de}|${vers}`);
+      const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(texteHaut)}&langpair=${langueHaut === "fon" ? "fr" : langueHaut}|${langueBas === "fon" ? "fr" : langueBas}`);
       const d = await r.json();
-      let t = d.responseData?.translatedText || "";
-      if (t.toLowerCase().includes("please select")) t = "Choisis 2 langues différentes.";
-      setResultat(t);
-    } catch { setResultat("Pas de connexion internet."); }
-    setLoading(false);
+      setTradHaut(d.responseData?.translatedText || "");
+    } catch { setTradHaut("Pas de connexion."); }
   }
 
-  if (charge) {
-    return <div style={{ background: "#fff", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "sans-serif" }}><div style={{ textAlign: "center" }}><div style={{ fontSize: 40 }}>🌍</div><p>UNILANG charge...</p><div style={{ width: 180, height: 8, background: "#eee", borderRadius: 10, margin: "0 auto" }}><div style={{ width: "60%", height: 8, background: "#1a73e8", borderRadius: 10 }} /></div></div></div>;
+  async function traduireBas() {
+    if (!texteBas.trim()) return;
+    try {
+      const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(texteBas)}&langpair=${langueBas === "fon" ? "fr" : langueBas}|${langueHaut === "fon" ? "fr" : langueHaut}`);
+      const d = await r.json();
+      setTradBas(d.responseData?.translatedText || "");
+    } catch { setTradBas("Pas de connexion."); }
+  }
+
+  function parler(txt, lang) {
+    if (!txt) return;
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = lang === "fon" ? "fr-FR" : lang;
+    window.speechSynthesis.speak(u);
   }
 
   return (
-    <div style={{ background: "#fff", minHeight: "100vh", fontFamily: "sans-serif", color: "#202124" }}>
-      {/* HEADER COMME GOOGLE */}
-      <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 20px", borderBottom: "1px solid #eee", alignItems: "center" }}>
-        <b style={{ fontSize: 20 }}><span style={{ color: "#4285F4" }}>U</span><span style={{ color: "#EA4335" }}>N</span><span style={{ color: "#FBBC05" }}>I</span><span style={{ color: "#34A853" }}>LANG</span></b>
-        <span style={{ fontSize: 12, background: "#e8f0fe", color: "#1a73e8", padding: "6px 12px", borderRadius: 20 }}>● Connecté</span>
-      </div>
-
-      <div style={{ maxWidth: 600, margin: "30px auto", padding: "0 16px" }}>
-        <h1 style={{ textAlign: "center", fontSize: 26, fontWeight: 400 }}>Tu parles. Le monde comprend.</h1>
-        <p style={{ textAlign: "center", color: "#5f6368" }}>Comme DeepSeek. Une seule chose, qui marche.</p>
-
-        <div style={{ border: "1px solid #dadce0", borderRadius: 16, overflow: "hidden", marginTop: 20, boxShadow: "0 2px 10px rgba(0,0,0,0.08)" }}>
-          <div style={{ display: "flex", borderBottom: "1px solid #eee" }}>
-            <select value={de} onChange={e => setDe(e.target.value)} style={{ flex: 1, padding: 14, border: "none", fontSize: 15, background: "#fff" }}>{LANGUES.map(l => <option key={l.code} value={l.code}>{l.nom}</option>)}</select>
-            <button onClick={() => { setDe(vers); setVers(de); setResultat(""); }} style={{ border: "none", background: "#fff", fontSize: 20, padding: "0 10px" }}>⇄</button>
-            <select value={vers} onChange={e => setVers(e.target.value)} style={{ flex: 1, padding: 14, border: "none", fontSize: 15, background: "#fff" }}>{LANGUES.map(l => <option key={l.code} value={l.code}>{l.nom}</option>)}</select>
-          </div>
-          <textarea value={texte} onChange={e => setTexte(e.target.value)} style={{ width: "100%", height: 110, border: "none", padding: 16, fontSize: 18, outline: "none", resize: "none", boxSizing: "border-box" }} />
-          <div style={{ padding: "0 16px 16px", display: "flex", justifyContent: "flex-end" }}>
-            <button onClick={traduire} style={{ background: "#1a73e8", color: "#fff", border: "none", padding: "10px 22px", borderRadius: 20, fontWeight: "bold" }}>{loading ? "Traduction..." : "Traduire →"}</button>
-          </div>
-          {resultat && <div style={{ background: "#f8f9fa", padding: 16, borderTop: "1px solid #eee" }}><small style={{ color: "#1a73e8" }}>TRADUCTION :</small><p style={{ fontSize: 20, margin: "8px 0" }}>{resultat}</p><button onClick={() => { const u = new SpeechSynthesisUtterance(resultat); u.lang = vers; speechSynthesis.speak(u); }} style={{ background: "#fff", border: "1px solid #dadce0", padding: "8px 14px", borderRadius: 20 }}>🔊 Écouter</button></div>}
+    <div style={{ background: "#0A0A0A", minHeight: "100vh", color: "#fff", fontFamily: "sans-serif" }}>
+      <div style={{ maxWidth: 520, margin: "0 auto", padding: 16 }}>
+        <div style={{ textAlign: "center", padding: "16px 0 8px" }}>
+          <div style={{ fontSize: 32 }}>🌍</div>
+          <h1 style={{ color: "#FFD700", margin: 0, fontSize: 30, letterSpacing: 2 }}>UNILANG</h1>
+          <p style={{ color: "#aaa", margin: 4, fontSize: 13 }}>Deux humains. Deux langues. Une compréhension.</p>
         </div>
 
-        <p style={{ textAlign: "center", color: "#9aa0a6", fontSize: 12, marginTop: 30 }}>UNILANG - Paterne GANDJI, Parakou, Bénin. Pour servir l'humanité.</p>
+        {/* PARTIE HAUT - TOI */}
+        <div style={{ background: "#FFD700", borderRadius: "20px 20px 0 0", padding: 16, color: "#000" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <b>TOI</b>
+            <select value={langueHaut} onChange={e => setLangueHaut(e.target.value)} style={{ padding: 8, borderRadius: 20, border: "none", background: "#000", color: "#FFD700", fontWeight: "bold" }}>
+              {LANGUES.map(l => <option key={l.code} value={l.code}>{l.nom}</option>)}
+            </select>
+          </div>
+          <input value={texteHaut} onChange={e => setTexteHaut(e.target.value)} placeholder="Ex: bonjour, je suis un prince, merci..." style={{ width: "100%", padding: 14, marginTop: 10, borderRadius: 12, border: "none", fontSize: 16, boxSizing: "border-box" }} />
+          <button onClick={traduireHaut} style={{ width: "100%", padding: 12, marginTop: 8, background: "#000", color: "#FFD700", border: "none", borderRadius: 12, fontWeight: "bold" }}>IL COMPREND ↓</button>
+          {tradHaut && (
+            <div style={{ background: "#000", color: "#fff", borderRadius: 12, padding: 12, marginTop: 10 }}>
+              <small style={{ color: "#FFD700" }}>IL VOIT EN {LANGUES.find(l => l.code === langueBas)?.nom} :</small>
+              <p style={{ fontSize: 20, margin: "6px 0" }}>{tradHaut}</p>
+              <button onClick={() => parler(tradHaut, langueBas)} style={{ background: "#FFD700", border: "none", padding: "8px 14px", borderRadius: 20, fontWeight: "bold" }}>🔊 IL ÉCOUTE</button>
+            </div>
+          )}
+        </div>
+
+        <div style={{ textAlign: "center", background: "#000", padding: 6, fontSize: 20 }}>⇅</div>
+
+        {/* PARTIE BAS - LUI */}
+        <div style={{ background: "#1A1A1A", borderRadius: "0 0 20px 20px", padding: 16, border: "1px solid #333", borderTop: "none" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <b style={{ color: "#22ff88" }}>LUI</b>
+            <select value={langueBas} onChange={e => setLangueBas(e.target.value)} style={{ padding: 8, borderRadius: 20, border: "1px solid #444", background: "#000", color: "#fff" }}>
+              {LANGUES.map(l => <option key={l.code} value={l.code}>{l.nom}</option>)}
+            </select>
+          </div>
+          <input value={texteBas} onChange={e => setTexteBas(e.target.value)} placeholder="Il te répond ici..." style={{ width: "100%", padding: 14, marginTop: 10, borderRadius: 12, border: "1px solid #333", background: "#000", color: "#fff", fontSize: 16, boxSizing: "border-box" }} />
+          <button onClick={traduireBas} style={{ width: "100%", padding: 12, marginTop: 8, background: "#22ff88", color: "#000", border: "none", borderRadius: 12, fontWeight: "bold" }}>TU COMPRENDS ↑</button>
+          {tradBas && (
+            <div style={{ background: "#000", border: "1px solid #22ff88", borderRadius: 12, padding: 12, marginTop: 10 }}>
+              <small style={{ color: "#22ff88" }}>TU VOIS EN {LANGUES.find(l => l.code === langueHaut)?.nom} :</small>
+              <p style={{ fontSize: 20, margin: "6px 0" }}>{tradBas}</p>
+              <button onClick={() => parler(tradBas, langueHaut)} style={{ background: "#22ff88", border: "none", padding: "8px 14px", borderRadius: 20, fontWeight: "bold" }}>🔊 TU ÉCOUTES</button>
+            </div>
+          )}
+        </div>
+
+        {/* CE QUE LE MONDE N'A PAS */}
+        <div style={{ marginTop: 16, background: "#111", border: "1px solid #333", borderRadius: 16, padding: 14 }}>
+          <b style={{ color: "#FFD700" }}>Ce que le monde n'a pas :</b>
+          <p style={{ color: "#bbb", fontSize: 13, lineHeight: 1.6, margin: "8px 0 0" }}>
+            Un enfant à Parakou dit "A do wè" et un enfant à Paris entend "Bonjour" dans sa langue, sans apprendre le Fon.
+            Une mère à Parakou dit "Un yiwǎn we" et sa fille à New York entend "I love you".
+            <br />C'est ça UNILANG. Pas un traducteur. Une rencontre.
+          </p>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 10 }}>
+            {Object.entries(FON).slice(0, 6).map(([fr, fon]) => (
+              <span key={fr} style={{ background: "#222", padding: "6px 10px", borderRadius: 20, fontSize: 11 }}>{fr} = {fon}</span>
+            ))}
+          </div>
+        </div>
+
+        <p style={{ textAlign: "center", color: "#555", fontSize: 11, marginTop: 16 }}>UNILANG - Paterne GANDJI, Parakou, Bénin. Pour l'humanité.</p>
       </div>
     </div>
   );
-}
+  }
